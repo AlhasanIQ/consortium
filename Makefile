@@ -12,16 +12,36 @@ BUN ?= $(shell command -v bun 2>/dev/null || echo "$(HOME)/.bun/bin/bun")
 PYTHON ?= python3
 ENGINE_BENCHTIME ?= 1s
 ENGINE_BENCH_COUNT ?= 5
-WORKTREE_PROFILE ?= $(shell ./scripts/dev-env-value.sh WORKTREE_PROFILE default 2>/dev/null)
-PORT ?= $(shell ./scripts/dev-env-value.sh PORT 8080 2>/dev/null)
-FRONTEND_PORT ?= $(shell ./scripts/dev-env-value.sh FRONTEND_PORT 3000 2>/dev/null)
-BACKEND_URL ?= $(shell ./scripts/dev-env-value.sh BACKEND_URL http://localhost:$(PORT) 2>/dev/null)
-FRONTEND_URL ?= $(shell ./scripts/dev-env-value.sh FRONTEND_URL http://localhost:$(FRONTEND_PORT) 2>/dev/null)
-DB_PATH ?= $(shell ./scripts/dev-env-value.sh DB_PATH ./consortium.db 2>/dev/null)
-DB_MAX_OPEN_CONNS ?= $(shell ./scripts/dev-env-value.sh DB_MAX_OPEN_CONNS 4 2>/dev/null)
-DB_MAX_IDLE_CONNS ?= $(shell ./scripts/dev-env-value.sh DB_MAX_IDLE_CONNS $(DB_MAX_OPEN_CONNS) 2>/dev/null)
-BIND_ADDR ?= $(shell ./scripts/dev-env-value.sh BIND_ADDR 127.0.0.1:$(PORT) 2>/dev/null)
-CONCTL_URL ?= $(shell ./scripts/dev-env-value.sh CONCTL_URL $(BACKEND_URL) 2>/dev/null)
+ifeq ($(origin WORKTREE_PROFILE), undefined)
+WORKTREE_PROFILE := $(shell ./scripts/dev-env-value.sh WORKTREE_PROFILE default 2>/dev/null)
+endif
+ifeq ($(origin PORT), undefined)
+PORT := $(shell ./scripts/dev-env-value.sh PORT 8080 2>/dev/null)
+endif
+ifeq ($(origin FRONTEND_PORT), undefined)
+FRONTEND_PORT := $(shell ./scripts/dev-env-value.sh FRONTEND_PORT 3000 2>/dev/null)
+endif
+ifeq ($(origin BACKEND_URL), undefined)
+BACKEND_URL := $(shell ./scripts/dev-env-value.sh BACKEND_URL http://localhost:$(PORT) 2>/dev/null)
+endif
+ifeq ($(origin FRONTEND_URL), undefined)
+FRONTEND_URL := $(shell ./scripts/dev-env-value.sh FRONTEND_URL http://localhost:$(FRONTEND_PORT) 2>/dev/null)
+endif
+ifeq ($(origin DB_PATH), undefined)
+DB_PATH := $(shell ./scripts/dev-env-value.sh DB_PATH ./consortium.db 2>/dev/null)
+endif
+ifeq ($(origin DB_MAX_OPEN_CONNS), undefined)
+DB_MAX_OPEN_CONNS := $(shell ./scripts/dev-env-value.sh DB_MAX_OPEN_CONNS 4 2>/dev/null)
+endif
+ifeq ($(origin DB_MAX_IDLE_CONNS), undefined)
+DB_MAX_IDLE_CONNS := $(shell ./scripts/dev-env-value.sh DB_MAX_IDLE_CONNS $(DB_MAX_OPEN_CONNS) 2>/dev/null)
+endif
+ifeq ($(origin BIND_ADDR), undefined)
+BIND_ADDR := $(shell ./scripts/dev-env-value.sh BIND_ADDR 127.0.0.1:$(PORT) 2>/dev/null)
+endif
+ifeq ($(origin CONCTL_URL), undefined)
+CONCTL_URL := $(shell ./scripts/dev-env-value.sh CONCTL_URL $(BACKEND_URL) 2>/dev/null)
+endif
 BACKEND_READY_ATTEMPTS ?= 240
 FRONTEND_READY_ATTEMPTS ?= 80
 READY_SLEEP_SECONDS ?= 0.25

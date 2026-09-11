@@ -343,3 +343,7 @@ scripts/          Local development and release helper scripts
 ## License
 
 Consortium is licensed under GPL-3.0-only. See [LICENSE](LICENSE). Third-party notices are in [NOTICE](NOTICE).
+
+### Authenticated development proxy
+
+When `ADMIN_API_TOKEN` is set, the Vite development proxy attaches it to backend API requests. Keep this development server on a trusted network: anyone who can reach it receives operator access. The token stays in the dev server environment and is never included in frontend bundles.

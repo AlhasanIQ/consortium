@@ -31,6 +31,10 @@ export default defineConfig(({ mode }) => {
           target: backendTarget,
           changeOrigin: true,
           ws: true,
+          // Server-side development auth; this token is never bundled for the browser.
+          headers: env.ADMIN_API_TOKEN
+            ? { Authorization: `Bearer ${env.ADMIN_API_TOKEN}` }
+            : undefined,
           configure: (proxy) => {
             proxy.on('error', (_err, _req, res) => {
               if ('writeHead' in res && !('headersSent' in res && res.headersSent)) {

@@ -14,8 +14,8 @@ func TestMakefileExportsSQLitePoolDefaultsForLocalRunCommands(t *testing.T) {
 	text := string(body)
 
 	required := []string{
-		"DB_MAX_OPEN_CONNS ?= $(shell ./scripts/dev-env-value.sh DB_MAX_OPEN_CONNS 4",
-		"DB_MAX_IDLE_CONNS ?= $(shell ./scripts/dev-env-value.sh DB_MAX_IDLE_CONNS $(DB_MAX_OPEN_CONNS)",
+		"DB_MAX_OPEN_CONNS := $(shell ./scripts/dev-env-value.sh DB_MAX_OPEN_CONNS 4",
+		"DB_MAX_IDLE_CONNS := $(shell ./scripts/dev-env-value.sh DB_MAX_IDLE_CONNS $(DB_MAX_OPEN_CONNS)",
 		"export WORKTREE_PROFILE PORT FRONTEND_PORT BACKEND_URL FRONTEND_URL DB_PATH BIND_ADDR CONCTL_URL DB_MAX_OPEN_CONNS DB_MAX_IDLE_CONNS",
 	}
 	for _, want := range required {

@@ -195,7 +195,7 @@ Use the benchmark model guidance tool to inspect Artificial Analysis intelligenc
 ./bin/conctl benchmarks models suggest --top 10
 
 # Inspect one model deeply
-./bin/conctl benchmarks models show --model gpt-5-2
+./bin/conctl benchmarks models show --model gpt-6-2-sol
 ```
 
 Notes:

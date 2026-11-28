@@ -186,17 +186,17 @@ func TestApplyOpenRouterMappings_PrefersProviderOnSlugCollision(t *testing.T) {
 	repo := &benchmarkModelsRepo{
 		Models: []benchmarkModelRecord{
 			{
-				Slug:        "gpt-5-2",
-				ShortName:   "GPT-5.2",
-				Name:        "GPT-5.2 (xhigh)",
+				Slug:        "gpt-6-2-sol",
+				ShortName:   "GPT-6.2 Sol",
+				Name:        "GPT-6.2 Sol (xhigh)",
 				CreatorName: "OpenAI",
 			},
 		},
 	}
 
 	orModels := []providers.Model{
-		{ID: "foo/gpt-5.2", Name: "GPT-5.2"},
-		{ID: "openai/gpt-5.2", Name: "GPT-5.2"},
+		{ID: "foo/gpt-6.2-sol", Name: "GPT-6.2 Sol"},
+		{ID: "openai/gpt-6.2-sol", Name: "GPT-6.2 Sol"},
 	}
 
 	mapped := applyOpenRouterMappings(repo, orModels)
@@ -204,8 +204,8 @@ func TestApplyOpenRouterMappings_PrefersProviderOnSlugCollision(t *testing.T) {
 		t.Fatalf("mapped = %d, want 1", mapped)
 	}
 	got := repo.Models[0]
-	if got.OpenRouterModelID != "openai/gpt-5.2" {
-		t.Fatalf("OpenRouterModelID = %q, want %q", got.OpenRouterModelID, "openai/gpt-5.2")
+	if got.OpenRouterModelID != "openai/gpt-6.2-sol" {
+		t.Fatalf("OpenRouterModelID = %q, want %q", got.OpenRouterModelID, "openai/gpt-6.2-sol")
 	}
 	if got.OpenRouterMatchMethod != "slug_provider_exact" {
 		t.Fatalf("OpenRouterMatchMethod = %q, want %q", got.OpenRouterMatchMethod, "slug_provider_exact")
@@ -216,16 +216,16 @@ func TestApplyOpenRouterMappings_UsesFuzzyFallback(t *testing.T) {
 	repo := &benchmarkModelsRepo{
 		Models: []benchmarkModelRecord{
 			{
-				Slug:        "claude-opus-4-5-thinking",
-				ShortName:   "Claude Opus 4.5 (Thinking)",
-				Name:        "Claude Opus 4.5 (Thinking)",
+				Slug:        "claude-opus-5-5-thinking",
+				ShortName:   "Claude Opus 5.5 (Thinking)",
+				Name:        "Claude Opus 5.5 (Thinking)",
 				CreatorName: "Anthropic",
 			},
 		},
 	}
 
 	orModels := []providers.Model{
-		{ID: "anthropic/claude-opus-4.5", Name: "Claude Opus 4.5"},
+		{ID: "anthropic/claude-opus-5.5", Name: "Claude Opus 5.5"},
 		{ID: "openai/gpt-6-luna", Name: "GPT-6 Luna"},
 	}
 
@@ -234,8 +234,8 @@ func TestApplyOpenRouterMappings_UsesFuzzyFallback(t *testing.T) {
 		t.Fatalf("mapped = %d, want 1", mapped)
 	}
 	got := repo.Models[0]
-	if got.OpenRouterModelID != "anthropic/claude-opus-4.5" {
-		t.Fatalf("OpenRouterModelID = %q, want %q", got.OpenRouterModelID, "anthropic/claude-opus-4.5")
+	if got.OpenRouterModelID != "anthropic/claude-opus-5.5" {
+		t.Fatalf("OpenRouterModelID = %q, want %q", got.OpenRouterModelID, "anthropic/claude-opus-5.5")
 	}
 	if got.OpenRouterMatchMethod != "fuzzy" {
 		t.Fatalf("OpenRouterMatchMethod = %q, want %q", got.OpenRouterMatchMethod, "fuzzy")
@@ -339,22 +339,22 @@ func TestDeduplicateOpenRouterMappings_KeepsHighestIntelligence(t *testing.T) {
 	repo := &benchmarkModelsRepo{
 		Models: []benchmarkModelRecord{
 			{
-				Slug:                  "mimo-v2-flash",
-				ShortName:             "MiMo-V2-Flash",
+				Slug:                  "mimo-v2-6-flash",
+				ShortName:             "MiMo-V2.6-Flash",
 				IntelligenceIndex:     floatPtr(30.56),
-				OpenRouterModelID:     "xiaomi/mimo-v2-flash",
+				OpenRouterModelID:     "xiaomi/mimo-v2.6-flash",
 				OpenRouterMatchMethod: "slug_provider_exact",
 			},
 			{
-				Slug:                  "mimo-v2-flash-reasoning",
-				ShortName:             "MiMo-V2-Flash (Reasoning)",
+				Slug:                  "mimo-v2-6-flash-reasoning",
+				ShortName:             "MiMo-V2.6-Flash (Reasoning)",
 				IntelligenceIndex:     floatPtr(39.24),
-				OpenRouterModelID:     "xiaomi/mimo-v2-flash",
+				OpenRouterModelID:     "xiaomi/mimo-v2.6-flash",
 				OpenRouterMatchMethod: "fuzzy",
 			},
 			{
-				Slug:              "mimo-v2-0206",
-				ShortName:         "MiMo-V2-Flash (Feb 2026)",
+				Slug:              "mimo-v2-6-0921",
+				ShortName:         "MiMo-V2.6-Flash (Sep 2026)",
 				IntelligenceIndex: floatPtr(41.42),
 				// No OpenRouter mapping.
 			},
@@ -368,7 +368,7 @@ func TestDeduplicateOpenRouterMappings_KeepsHighestIntelligence(t *testing.T) {
 		t.Fatalf("expected non-reasoning entry to lose OpenRouter mapping, got %q", repo.Models[0].OpenRouterModelID)
 	}
 	// The reasoning entry (higher intel) should keep it.
-	if repo.Models[1].OpenRouterModelID != "xiaomi/mimo-v2-flash" {
+	if repo.Models[1].OpenRouterModelID != "xiaomi/mimo-v2.6-flash" {
 		t.Fatalf("expected reasoning entry to keep OpenRouter mapping, got %q", repo.Models[1].OpenRouterModelID)
 	}
 	// The Feb 2026 entry should remain unmapped.

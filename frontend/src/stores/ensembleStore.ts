@@ -203,7 +203,7 @@ const providerColors: Record<string, string> = {
   anthropic: '#D97706', // Orange/amber for Claude
   openai: '#10B981', // Green for GPT
   google: '#3B82F6', // Blue for Gemini
-  meta: '#8B5CF6', // Purple for Llama
+  meta: '#8B5CF6', // Purple for Muse
   mistral: '#EC4899', // Pink for Mistral
   deepseek: '#06B6D4', // Cyan for DeepSeek
   xai: '#EF4444', // Red for Grok/xAI
@@ -235,16 +235,13 @@ const getDisplayName = (model: string): string => {
 
   // Common model name mappings
   if (modelLower.includes('claude')) return 'Claude';
-  if (modelLower.includes('gpt-4')) return 'GPT-4';
-  if (modelLower.includes('gpt-3')) return 'GPT-3.5';
+  if (modelLower.includes('gpt')) return 'GPT';
   if (modelLower.includes('gemini')) return 'Gemini';
-  if (modelLower.includes('llama')) return 'Llama';
+  if (modelLower.includes('muse')) return 'Muse';
   if (modelLower.includes('mistral')) return 'Mistral';
   if (modelLower.includes('deepseek')) return 'DeepSeek';
   if (modelLower.includes('grok')) return 'Grok';
   if (modelLower.includes('qwen')) return 'Qwen';
-  if (modelLower.includes('o1')) return 'o1';
-  if (modelLower.includes('o3')) return 'o3';
 
   // Fallback: extract last part after /
   const parts = model.split('/');
@@ -284,7 +281,7 @@ function snapshotNodeForAgent(
 const defaultAgents: AgentState[] = [
   {
     id: 'agent-claude', // Must match workflow node ID
-    model: 'anthropic/claude-sonnet-4.5',
+    model: 'anthropic/claude-sonnet-5.5',
     provider: 'openrouter',
     displayName: 'Claude',
     color: providerColors.anthropic,
@@ -297,7 +294,7 @@ const defaultAgents: AgentState[] = [
   },
   {
     id: 'agent-gemini', // Must match workflow node ID
-    model: 'google/gemini-2.5-flash',
+    model: 'google/gemini-3.8-flash',
     provider: 'openrouter',
     displayName: 'Gemini',
     color: providerColors.google,
@@ -309,10 +306,10 @@ const defaultAgents: AgentState[] = [
     latencyMs: 0,
   },
   {
-    id: 'agent-gpt5mini', // Must match workflow node ID
-    model: 'openai/gpt-5-mini',
+    id: 'agent-gpt', // Must match workflow node ID
+    model: 'openai/gpt-6-luna',
     provider: 'openrouter',
-    displayName: 'GPT-5 Mini',
+    displayName: 'GPT',
     color: providerColors.openai,
     status: 'idle',
     output: '',

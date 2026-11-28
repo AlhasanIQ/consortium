@@ -9,7 +9,7 @@ Benchmark evaluation harness (MCQA + non-MCQA) that runs through the same durabl
 - **Prerequisite:** Backend server must be running (`make backend-bg`)
 - **Deadlock safety:** Child workflow submissions bypass admission control; autoscaling workers use `WORKER_INITIAL_COUNT` (default 10) up to `WORKER_COUNT` (default 300, clamped to at least `MAX_CONCURRENT_WORKFLOWS`)
 - **List filtering default:** Optimizer-generated runs are hidden by default in benchmark list APIs/UI/CLI unless explicitly included.
-- **Model fallback:** LLM-capable nodes that omit `model` use Consortium's platform default, `deepseek/deepseek-v4-flash`.
+- **Model fallback:** LLM-capable nodes that omit `model` use Consortium's platform default, `deepseek/deepseek-v4.1-flash`.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ Math wrappers (cheap only for now) mirror the cheap variants:
 - `benchmark-math-camp-split-judge-pick-cheap`
 - `benchmark-math-self-consistency-majority-pick-cheap`
 - `benchmark-math-multi-round-majority-pick-cheap`
-- plus cheap single-model baselines: `benchmark-math-baseline-{grok,mimo,minimax}-cheap`
+- plus cheap single-model baselines: `benchmark-math-baseline-{deepseek-flash,mimo,minimax}-cheap`
 
 ### Format Conversion
 

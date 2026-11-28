@@ -55,7 +55,7 @@ func TestSpanFieldAssignment(t *testing.T) {
 		Status:       StatusOK,
 		StartedAt:    now,
 		DurationMs:   42.5,
-		Attributes:   map[string]any{"model": "gpt-4", "tokens": 100},
+		Attributes:   map[string]any{"model": "gpt-6.2-sol", "tokens": 100},
 		ToolCallID:   "tc-1",
 	}
 
@@ -83,8 +83,8 @@ func TestSpanFieldAssignment(t *testing.T) {
 	if span.DurationMs != 42.5 {
 		t.Errorf("expected DurationMs 42.5, got %f", span.DurationMs)
 	}
-	if span.Attributes["model"] != "gpt-4" {
-		t.Errorf("expected model attribute gpt-4, got %v", span.Attributes["model"])
+	if span.Attributes["model"] != "gpt-6.2-sol" {
+		t.Errorf("expected model attribute gpt-6.2-sol, got %v", span.Attributes["model"])
 	}
 	if span.Attributes["tokens"] != 100 {
 		t.Errorf("expected tokens attribute 100, got %v", span.Attributes["tokens"])

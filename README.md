@@ -179,7 +179,7 @@ Suppose your app currently calls OpenAI like this:
 ```js
 // Before:
 const answer = await client.chat.completions.create({
-  model: "gpt-4o-mini",
+  model: "gpt-6-luna",
   messages: [{ role: "user", content: `Explain like I'm 5: ${question}` }],
 });
 ```
@@ -216,7 +216,7 @@ const answer = await client.chat.completions.create({
    ```
 
 The `model` selects the configured route; public `/v1` requests do not accept a
-`workflow_id`. Do not only switch the URL: `gpt-4o-mini` is a direct-model
+`workflow_id`. Do not only switch the URL: `gpt-6-luna` is a direct-model
 route, not the Informed Captain workflow. To preserve a caller-supplied
 `system` or `developer` instruction, fork the seeded workflow and add
 `{{system_prompt}}` to its advisor prompts before routing your app to that

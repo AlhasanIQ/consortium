@@ -34,7 +34,7 @@ func TestWorkflowFileConverterParityWithJobsConverter(t *testing.T) {
 					"label": "Agent",
 					"config": map[string]interface{}{
 						"name":           "Agent 1",
-						"model":          "openai/gpt-4o-mini",
+						"model":          "openai/gpt-6-luna",
 						"systemPrompt":   "You are helpful",
 						"userPrompt":     "Question: {{user_prompt}}",
 						"temperature":    0.0,
@@ -111,7 +111,7 @@ func TestWorkflowFileConverterParityWithAggregationMacro(t *testing.T) {
 					"label": "Agent A",
 					"config": map[string]interface{}{
 						"name":           "Agent A",
-						"model":          "openai/gpt-4o-mini",
+						"model":          "openai/gpt-6-luna",
 						"systemPrompt":   "Answer A",
 						"temperature":    0.0,
 						"maxTokens":      256,
@@ -127,7 +127,7 @@ func TestWorkflowFileConverterParityWithAggregationMacro(t *testing.T) {
 					"label": "Agent B",
 					"config": map[string]interface{}{
 						"name":           "Agent B",
-						"model":          "anthropic/claude-sonnet-4.5",
+						"model":          "anthropic/claude-sonnet-5.5",
 						"systemPrompt":   "Answer B",
 						"temperature":    0.0,
 						"maxTokens":      256,

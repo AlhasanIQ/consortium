@@ -1175,7 +1175,7 @@ func TestValidateAggregationConfig(t *testing.T) {
 		"rubric": []interface{}{
 			map[string]interface{}{"name": "accuracy", "weight": 1.0},
 		},
-		"judge_model": "openai/gpt-4o-mini",
+		"judge_model": "openai/gpt-6-luna",
 	}); err == nil {
 		t.Fatalf("Expected peer_matrix validation to reject judge_model")
 	}
@@ -1206,7 +1206,7 @@ func TestValidateAggregationConfig(t *testing.T) {
 			map[string]interface{}{"name": "accuracy", "weight": 1.0},
 		},
 		"rubric_mode":  "dynamic",
-		"rubric_model": "z-ai/glm-5",
+		"rubric_model": "z-ai/glm-5.3",
 	}); err == nil {
 		t.Fatalf("Expected peer_matrix dynamic rubric validation to require eval_prompt {{rubric}} placeholder")
 	}
@@ -1222,7 +1222,7 @@ func TestValidateAggregationConfig(t *testing.T) {
 			map[string]interface{}{"name": "accuracy", "weight": 1.0},
 		},
 		"rubric_mode":  "dynamic",
-		"rubric_model": "z-ai/glm-5",
+		"rubric_model": "z-ai/glm-5.3",
 	}); err != nil {
 		t.Fatalf("Expected peer_matrix dynamic rubric config with rubric_model to validate: %v", err)
 	}
@@ -1494,7 +1494,7 @@ func TestPeerMatrixAggregatorRejectsJudgeModelConfig(t *testing.T) {
 	}
 
 	_, err := agg.Aggregate(context.Background(), inputs, map[string]interface{}{
-		"judge_model": "openai/gpt-4o-mini",
+		"judge_model": "openai/gpt-6-luna",
 	}, client, nil)
 	if err == nil {
 		t.Fatal("Expected error when peer_matrix config includes judge_model")
@@ -2190,7 +2190,7 @@ func TestAggregationTemperatureAndMaxTokens(t *testing.T) {
 
 func TestMergeAggregationConfigAddsResultLevelOpenRouterConfig(t *testing.T) {
 	base := map[string]interface{}{
-		"judge_model": "openai/gpt-4o-mini",
+		"judge_model": "openai/gpt-6-luna",
 	}
 	provider := map[string]interface{}{
 		"only":            []string{"OpenAI"},
@@ -2201,7 +2201,7 @@ func TestMergeAggregationConfigAddsResultLevelOpenRouterConfig(t *testing.T) {
 	}
 
 	merged := MergeAggregationConfig(base, provider, reasoning)
-	if merged["judge_model"] != "openai/gpt-4o-mini" {
+	if merged["judge_model"] != "openai/gpt-6-luna" {
 		t.Fatalf("expected judge_model to be preserved, got %+v", merged["judge_model"])
 	}
 	if merged["openRouterProvider"] == nil {
@@ -2377,13 +2377,13 @@ func TestParsePeerMatrixConfigRubricModel(t *testing.T) {
 		"rubric": []interface{}{
 			map[string]interface{}{"name": "accuracy", "weight": 1.0},
 		},
-		"rubric_model": "z-ai/glm-5",
+		"rubric_model": "z-ai/glm-5.3",
 	})
 	if err != nil {
 		t.Fatalf("parsePeerMatrixConfig failed: %v", err)
 	}
-	if cfg.RubricModel != "z-ai/glm-5" {
-		t.Errorf("Expected RubricModel=z-ai/glm-5, got %q", cfg.RubricModel)
+	if cfg.RubricModel != "z-ai/glm-5.3" {
+		t.Errorf("Expected RubricModel=z-ai/glm-5.3, got %q", cfg.RubricModel)
 	}
 
 	// rubric_model absent — should be empty
@@ -2406,7 +2406,7 @@ func TestParsePeerMatrixConfigRubricModel(t *testing.T) {
 		"rubric": []interface{}{
 			map[string]interface{}{"name": "accuracy", "weight": 1.0},
 		},
-		"judge_model": "openai/gpt-4o-mini",
+		"judge_model": "openai/gpt-6-luna",
 	})
 	if err != nil {
 		t.Fatalf("parsePeerMatrixConfig failed: %v", err)

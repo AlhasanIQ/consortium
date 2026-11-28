@@ -36,7 +36,7 @@ func TestWorkflowsSeedsMatrixRun_GeneratesHTML(t *testing.T) {
 					"label": "Agent A",
 					"config": map[string]interface{}{
 						"name":           "Agent A",
-						"model":          "google/gemini-3-flash-preview",
+						"model":          "google/gemini-3.8-flash",
 						"maxTokens":      -1,
 						"timeoutSeconds": 120,
 						"openRouterReasoning": map[string]interface{}{
@@ -145,7 +145,7 @@ func TestWorkflowsSeedsMatrixRun_GeneratesHTML(t *testing.T) {
 					"label": "Contract",
 					"config": map[string]interface{}{
 						"name":           "Contract",
-						"model":          "x-ai/grok-4.1-fast",
+						"model":          "x-ai/grok-4.7",
 						"maxTokens":      1024,
 						"timeoutSeconds": 20,
 						"openRouterReasoning": map[string]interface{}{

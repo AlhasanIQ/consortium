@@ -428,7 +428,7 @@ func TestNodeStruct(t *testing.T) {
 	node := &Node{
 		ID:             "node1",
 		Type:           NodeTypePrompt,
-		Model:          "gpt-4",
+		Model:          "gpt-6.2-sol",
 		Prompt:         "test prompt",
 		SystemPrompt:   "system message",
 		Temperature:    &temp,
@@ -444,8 +444,8 @@ func TestNodeStruct(t *testing.T) {
 		t.Errorf("Type: got %q, want %q", node.Type, NodeTypePrompt)
 	}
 
-	if node.Model != "gpt-4" {
-		t.Errorf("Model: got %q, want %q", node.Model, "gpt-4")
+	if node.Model != "gpt-6.2-sol" {
+		t.Errorf("Model: got %q, want %q", node.Model, "gpt-6.2-sol")
 	}
 
 	if *node.Temperature != 0.7 {

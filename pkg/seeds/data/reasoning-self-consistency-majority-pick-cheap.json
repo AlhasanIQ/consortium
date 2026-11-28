@@ -77,8 +77,8 @@
       "data": {
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5",
-          "name": "MiMo V2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "name": "MiMo V2.6 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -94,7 +94,7 @@
             "max_backoff_ms": 30000
           }
         },
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "type": "agent"
       },
       "id": "agent-sample-1",
@@ -108,8 +108,8 @@
       "data": {
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5",
-          "name": "MiMo V2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "name": "MiMo V2.6 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -125,7 +125,7 @@
             "max_backoff_ms": 30000
           }
         },
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "type": "agent"
       },
       "id": "agent-sample-2",
@@ -139,8 +139,8 @@
       "data": {
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5",
-          "name": "MiMo V2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "name": "MiMo V2.6 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -156,7 +156,7 @@
             "max_backoff_ms": 30000
           }
         },
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "type": "agent"
       },
       "id": "agent-sample-3",
@@ -224,8 +224,8 @@
         "path": "nodes[agent-sample-1].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -249,8 +249,8 @@
         "path": "nodes[agent-sample-2].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -274,8 +274,8 @@
         "path": "nodes[agent-sample-3].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"

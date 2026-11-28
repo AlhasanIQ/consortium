@@ -229,7 +229,7 @@
           <div class="num">1</div>
           <h4>Blind Evaluation</h4>
           <p>Aggregators that show responses to an LLM anonymize agent identities. Judge/scoring relabel responses with letters (A, B, C…); <code>debate_decide</code> instead groups answers into neutrally-named camps (CampAlpha…) kept distinct from option letters. Real IDs are remapped after the LLM responds.</p>
-          <p><b style="color:var(--accent)">Why:</b> LLMs favor familiar model names — a judge may prefer a response labeled "GPT-4" over an identical "Unknown Model". Anonymization eliminates this confound.</p>
+          <p><b style="color:var(--accent)">Why:</b> LLMs favor familiar model names — a judge may prefer a response labeled "GPT-6.2 Sol" over an identical "Unknown Model". Anonymization eliminates this confound.</p>
         </div>
         <div class="pcard">
           <div class="num">2</div>
@@ -262,7 +262,7 @@
       <table>
         <thead><tr><th>Role</th><th>Example</th><th>Selection criteria</th></tr></thead>
         <tbody>
-          <tr><td>Agent 1</td><td><code>xiaomi/mimo-v2.5-pro</code></td><td rowspan="3" style="vertical-align:middle">Three distinct model architectures for maximum error independence</td></tr>
+          <tr><td>Agent 1</td><td><code>xiaomi/mimo-v2.6-pro</code></td><td rowspan="3" style="vertical-align:middle">Three distinct model architectures for maximum error independence</td></tr>
           <tr><td>Agent 2</td><td><code>deepseek/deepseek-v4-pro</code></td></tr>
           <tr><td>Agent 3</td><td><code>minimax/minimax-m3</code></td></tr>
           <tr><td>Evaluator</td><td><code>deepseek/deepseek-v4-pro</code></td><td>Stronger model; independence preferred but tuned empirically</td></tr>
@@ -273,8 +273,8 @@
       <table>
         <thead><tr><th>Role</th><th>Example</th><th>Selection criteria</th></tr></thead>
         <tbody>
-          <tr><td>Agent 1</td><td><code>xiaomi/mimo-v2.5</code></td><td rowspan="3" style="vertical-align:middle">Three distinct architectures from the cheapest available models</td></tr>
-          <tr><td>Agent 2</td><td><code>deepseek/deepseek-v4-flash</code></td></tr>
+          <tr><td>Agent 1</td><td><code>xiaomi/mimo-v2.6-flash</code></td><td rowspan="3" style="vertical-align:middle">Three distinct architectures from the cheapest available models</td></tr>
+          <tr><td>Agent 2</td><td><code>deepseek/deepseek-v4.1-flash</code></td></tr>
           <tr><td>Agent 3</td><td><code>minimax/minimax-m3</code></td></tr>
           <tr><td>Evaluator</td><td><code>deepseek/deepseek-v4-pro</code></td><td>Stronger evaluator for judge, scoring, synthesis, tie-breaks</td></tr>
         </tbody>

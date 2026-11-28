@@ -163,18 +163,18 @@ func TestSummarizeAgentAnswers(t *testing.T) {
 		{
 			name: "correct answer uses Y mark",
 			answers: []FailureAgentAnswer{
-				{Model: "gpt-4", Answer: "Paris", ParseOK: true, Correct: true},
+				{Model: "gpt-6.2-sol", Answer: "Paris", ParseOK: true, Correct: true},
 			},
 			maxItems: 5,
-			want:     "gpt-4:Paris:Y",
+			want:     "gpt-6.2-sol:Paris:Y",
 		},
 		{
 			name: "wrong but parsed uses N mark",
 			answers: []FailureAgentAnswer{
-				{Model: "gpt-4", Answer: "London", ParseOK: true, Correct: false},
+				{Model: "gpt-6.2-sol", Answer: "London", ParseOK: true, Correct: false},
 			},
 			maxItems: 5,
-			want:     "gpt-4:London:N",
+			want:     "gpt-6.2-sol:London:N",
 		},
 		{
 			name: "parse failed uses X mark",

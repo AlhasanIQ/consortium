@@ -90,7 +90,7 @@ func TestConsumedOutputTokens_NegativeFallback(t *testing.T) {
 
 func TestNewEmptyOutputRetryableError(t *testing.T) {
 	usage := providers.Usage{CompletionTokens: 25}
-	err := newEmptyOutputRetryableError("aggregation", "gpt-4", usage)
+	err := newEmptyOutputRetryableError("aggregation", "gpt-6.2-sol", usage)
 	if err == nil {
 		t.Fatal("expected non-nil error")
 	}
@@ -102,7 +102,7 @@ func TestNewEmptyOutputRetryableError(t *testing.T) {
 	if !strings.Contains(msg, "25 output tokens") {
 		t.Errorf("error message should mention token count: %s", msg)
 	}
-	if !strings.Contains(msg, "gpt-4") {
+	if !strings.Contains(msg, "gpt-6.2-sol") {
 		t.Errorf("error message should mention model: %s", msg)
 	}
 

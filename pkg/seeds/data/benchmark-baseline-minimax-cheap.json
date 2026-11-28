@@ -78,7 +78,7 @@
             "^\\s*\\(?\\s*([A-Za-z])\\s*\\)?[\\.\\):\\-]"
           ],
           "maxTokens": 1024,
-          "model": "deepseek/deepseek-v4-flash",
+          "model": "deepseek/deepseek-v4.1-flash",
           "name": "Benchmark Contract",
           "openRouterReasoning": {
             "effort": "none"
@@ -174,8 +174,8 @@
         "path": "nodes[agent-solver].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -199,8 +199,8 @@
         "path": "nodes[agent-contract].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"

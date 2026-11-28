@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "id": "benchmark-baseline-mimo-cheap",
   "name": "Benchmark Baseline MiMo (Cheap)",
-  "description": "Single-model baseline: MiMo V2.5 answers directly, then contract agent extracts benchmark_answer",
+  "description": "Single-model baseline: MiMo V2.6 Flash answers directly, then contract agent extracts benchmark_answer",
   "created_at": "2026-02-26T00:00:00Z",
   "updated_at": "2026-02-26T00:00:00Z",
   "nodes": [
@@ -38,11 +38,11 @@
       },
       "data": {
         "type": "agent",
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5",
-          "name": "MiMo V2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "name": "MiMo V2.6 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -78,7 +78,7 @@
             "^\\s*\\(?\\s*([A-Za-z])\\s*\\)?[\\.\\):\\-]"
           ],
           "maxTokens": 1024,
-          "model": "deepseek/deepseek-v4-flash",
+          "model": "deepseek/deepseek-v4.1-flash",
           "name": "Benchmark Contract",
           "openRouterReasoning": {
             "effort": "none"
@@ -174,8 +174,8 @@
         "path": "nodes[agent-solver].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -199,8 +199,8 @@
         "path": "nodes[agent-contract].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"

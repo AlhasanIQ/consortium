@@ -20,32 +20,32 @@ func newTestProvider(serverURL string) *OpenRouterProvider {
 	})
 }
 
-func TestStaticModelsIncludesDeepSeekV4FlashDefault(t *testing.T) {
+func TestStaticModelsIncludesDeepSeekFlashDefault(t *testing.T) {
 	for _, model := range staticModels() {
-		if model.ID != "deepseek/deepseek-v4-flash" {
+		if model.ID != "deepseek/deepseek-v4.1-flash" {
 			continue
 		}
-		if model.Name != "DeepSeek V4 Flash" {
-			t.Fatalf("Name = %q, want DeepSeek V4 Flash", model.Name)
+		if model.Name != "DeepSeek V4.1 Flash" {
+			t.Fatalf("Name = %q, want DeepSeek V4.1 Flash", model.Name)
 		}
 		if model.Provider != "openrouter" {
 			t.Fatalf("Provider = %q, want openrouter", model.Provider)
 		}
-		if model.ContextLen != 1000000 {
-			t.Fatalf("ContextLen = %d, want 1000000", model.ContextLen)
+		if model.ContextLen != 1048576 {
+			t.Fatalf("ContextLen = %d, want 1048576", model.ContextLen)
 		}
-		if model.InputCost != 0.09/1000000 {
-			t.Fatalf("InputCost = %v, want %v", model.InputCost, 0.09/1000000)
+		if model.InputCost != 0.051/1000000 {
+			t.Fatalf("InputCost = %v, want %v", model.InputCost, 0.051/1000000)
 		}
-		if model.OutputCost != 0.18/1000000 {
-			t.Fatalf("OutputCost = %v, want %v", model.OutputCost, 0.18/1000000)
+		if model.OutputCost != 0.567/1000000 {
+			t.Fatalf("OutputCost = %v, want %v", model.OutputCost, 0.567/1000000)
 		}
 		if !model.Available {
 			t.Fatal("expected model to be available")
 		}
 		return
 	}
-	t.Fatal("static models missing deepseek/deepseek-v4-flash")
+	t.Fatal("static models missing deepseek/deepseek-v4.1-flash")
 }
 
 func TestProviderError_HTTP402(t *testing.T) {
@@ -59,7 +59,7 @@ func TestProviderError_HTTP402(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 	if err == nil {
@@ -92,7 +92,7 @@ func TestProviderError_HTTP401(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 
@@ -122,7 +122,7 @@ func TestProviderError_HTTP429_SingleAttempt(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 
@@ -158,7 +158,7 @@ func TestProviderError_OpenRouterMetadata(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 
@@ -189,7 +189,7 @@ func TestProviderError_HTTP502(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 
@@ -222,7 +222,7 @@ func TestProviderError_OpenRouterStatusClassification(t *testing.T) {
 
 			p := newTestProvider(srv.URL)
 			_, err := p.Complete(context.Background(), &CompletionRequest{
-				Model:    "openai/gpt-4o-mini",
+				Model:    "openai/gpt-6-luna",
 				Messages: []Message{{Role: "user", Content: "hi"}},
 			})
 			provErr, ok := AsProviderError(err)
@@ -243,7 +243,7 @@ func TestProviderError_HTTP200_Success(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-1",
-			"model": "openai/gpt-4o-mini",
+			"model": "openai/gpt-6-luna",
 			"choices": []map[string]any{
 				{"message": map[string]string{"content": "Hello!"}, "finish_reason": "stop"},
 			},
@@ -254,7 +254,7 @@ func TestProviderError_HTTP200_Success(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	resp, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 	if err != nil {
@@ -275,7 +275,7 @@ func TestOpenRouterRequestHeadersAndControlSerialization(t *testing.T) {
 		}
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-control-1",
-			"model": "openai/gpt-4o-mini",
+			"model": "openai/gpt-6-luna",
 			"choices": []map[string]any{
 				{"message": map[string]string{"content": "ok"}, "finish_reason": "stop"},
 			},
@@ -293,7 +293,7 @@ func TestOpenRouterRequestHeadersAndControlSerialization(t *testing.T) {
 	parallelToolCalls := false
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:             "openai/gpt-4o-mini",
+		Model:             "openai/gpt-6-luna",
 		Messages:          []Message{{Role: "user", Content: "hi"}},
 		ParallelToolCalls: &parallelToolCalls,
 		Extensions: &ProviderExtensions{
@@ -359,7 +359,7 @@ func TestOpenRouterParsesTelemetryAndGenerationID(t *testing.T) {
 		w.Header().Set("X-Generation-ID", "gen-success-1")
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":           "resp-success-1",
-			"model":        "openai/gpt-4o-mini",
+			"model":        "openai/gpt-6-luna",
 			"service_tier": "default",
 			"openrouter_metadata": map[string]any{
 				"provider_name": "openai",
@@ -400,7 +400,7 @@ func TestOpenRouterParsesTelemetryAndGenerationID(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	resp, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 	if err != nil {
@@ -440,7 +440,7 @@ func TestProviderError_HTTP200_NoChoices(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":      "resp-2",
-			"model":   "openai/gpt-4o-mini",
+			"model":   "openai/gpt-6-luna",
 			"choices": []map[string]any{},
 			"usage":   map[string]int{"prompt_tokens": 1, "completion_tokens": 0, "total_tokens": 1},
 		})
@@ -449,7 +449,7 @@ func TestProviderError_HTTP200_NoChoices(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 	})
 	if err == nil {
@@ -473,7 +473,7 @@ func TestToolCallRoundTrip_UsesArgumentsWhenContentEmpty(t *testing.T) {
 		_ = json.NewDecoder(r.Body).Decode(&captured)
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-tool-1",
-			"model": "openai/gpt-4o-mini",
+			"model": "openai/gpt-6-luna",
 			"choices": []map[string]any{
 				{
 					"message": map[string]any{
@@ -499,7 +499,7 @@ func TestToolCallRoundTrip_UsesArgumentsWhenContentEmpty(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	resp, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "openai/gpt-4o-mini",
+		Model:    "openai/gpt-6-luna",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 		Tools: []ToolDefinition{
 			{
@@ -545,7 +545,7 @@ func TestToolCallRoundTrip_UsesOptionFunctionNameWhenNoArguments(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-tool-2",
-			"model": "openai/gpt-4o-mini",
+			"model": "openai/gpt-6-luna",
 			"choices": []map[string]any{
 				{
 					"message": map[string]any{
@@ -571,7 +571,7 @@ func TestToolCallRoundTrip_UsesOptionFunctionNameWhenNoArguments(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	resp, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:      "openai/gpt-4o-mini",
+		Model:      "openai/gpt-6-luna",
 		Messages:   []Message{{Role: "user", Content: "hi"}},
 		ToolChoice: "required",
 		Tools: []ToolDefinition{
@@ -600,7 +600,7 @@ func TestToolCallRoundTrip_PrefersToolSelectionOverTextContent(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-tool-3",
-			"model": "openai/gpt-4o-mini",
+			"model": "openai/gpt-6-luna",
 			"choices": []map[string]any{
 				{
 					"message": map[string]any{
@@ -626,7 +626,7 @@ func TestToolCallRoundTrip_PrefersToolSelectionOverTextContent(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	resp, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:      "openai/gpt-4o-mini",
+		Model:      "openai/gpt-6-luna",
 		Messages:   []Message{{Role: "user", Content: "hi"}},
 		ToolChoice: "required",
 		Tools: []ToolDefinition{
@@ -671,7 +671,7 @@ func TestZeroValueSerialization(t *testing.T) {
 				// Return valid response
 				json.NewEncoder(w).Encode(map[string]any{
 					"id":    "resp-1",
-					"model": "openai/gpt-4o-mini",
+					"model": "openai/gpt-6-luna",
 					"choices": []map[string]any{
 						{"message": map[string]string{"content": "ok"}, "finish_reason": "stop"},
 					},
@@ -682,7 +682,7 @@ func TestZeroValueSerialization(t *testing.T) {
 
 			p := newTestProvider(srv.URL)
 			_, err := p.Complete(context.Background(), &CompletionRequest{
-				Model:       "openai/gpt-4o-mini",
+				Model:       "openai/gpt-6-luna",
 				Messages:    []Message{{Role: "user", Content: "hi"}},
 				Temperature: tt.temperature,
 			})
@@ -712,7 +712,7 @@ func TestReasoningSerialization(t *testing.T) {
 		json.NewDecoder(r.Body).Decode(&captured)
 		json.NewEncoder(w).Encode(map[string]any{
 			"id":    "resp-1",
-			"model": "xiaomi/mimo-v2-flash",
+			"model": "xiaomi/mimo-v2.6-flash",
 			"choices": []map[string]any{
 				{"message": map[string]string{"content": "ok"}, "finish_reason": "stop"},
 			},
@@ -723,7 +723,7 @@ func TestReasoningSerialization(t *testing.T) {
 
 	p := newTestProvider(srv.URL)
 	_, err := p.Complete(context.Background(), &CompletionRequest{
-		Model:    "xiaomi/mimo-v2-flash",
+		Model:    "xiaomi/mimo-v2.6-flash",
 		Messages: []Message{{Role: "user", Content: "hi"}},
 		Extensions: &ProviderExtensions{
 			Reasoning: &ReasoningConfig{

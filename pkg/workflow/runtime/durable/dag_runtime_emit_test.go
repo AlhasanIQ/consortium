@@ -173,8 +173,8 @@ func TestEmit_EmitNodeStart(t *testing.T) {
 		ID:   "prompt-1",
 		Type: workflow.NodeTypePrompt,
 		Metadata: map[string]interface{}{
-			"label":       "GPT-4",
-			"name":        "GPT-4 Response",
+			"label":       "GPT-6.2 Sol",
+			"name":        "GPT-6.2 Sol Response",
 			"description": "Generate answer",
 		},
 	}
@@ -206,11 +206,11 @@ func TestEmit_EmitNodeStart(t *testing.T) {
 	if data["node_type"] != workflow.NodeTypePrompt {
 		t.Errorf("node_type = %v, want %v", data["node_type"], workflow.NodeTypePrompt)
 	}
-	if data["node_label"] != "GPT-4" {
-		t.Errorf("node_label = %v, want GPT-4", data["node_label"])
+	if data["node_label"] != "GPT-6.2 Sol" {
+		t.Errorf("node_label = %v, want GPT-6.2 Sol", data["node_label"])
 	}
-	if data["node_name"] != "GPT-4 Response" {
-		t.Errorf("node_name = %v, want 'GPT-4 Response'", data["node_name"])
+	if data["node_name"] != "GPT-6.2 Sol Response" {
+		t.Errorf("node_name = %v, want 'GPT-6.2 Sol Response'", data["node_name"])
 	}
 	if data["node_description"] != "Generate answer" {
 		t.Errorf("node_description = %v, want 'Generate answer'", data["node_description"])
@@ -503,10 +503,10 @@ func TestEmit_SaveWorkflowNode(t *testing.T) {
 	node := &workflow.Node{
 		ID:    "prompt-1",
 		Type:  workflow.NodeTypePrompt,
-		Model: "gpt-4",
+		Model: "gpt-6.2-sol",
 		Metadata: map[string]interface{}{
-			"label": "GPT-4",
-			"name":  "GPT-4 Response",
+			"label": "GPT-6.2 Sol",
+			"name":  "GPT-6.2 Sol Response",
 		},
 	}
 	output := &runtime.ActivityOutput{

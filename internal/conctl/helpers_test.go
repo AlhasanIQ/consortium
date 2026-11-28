@@ -109,13 +109,13 @@ func TestHelperTruncateModel(t *testing.T) {
 		model string
 		want  string
 	}{
-		{"openai prefix stripped", "openai/gpt-4o", "gpt-4o"},
-		{"anthropic prefix stripped", "anthropic/claude-3-opus", "claude-3-opus"},
-		{"google prefix stripped", "google/gemini-pro", "gemini-pro"},
-		{"meta prefix stripped", "meta-llama/llama-3-70b", "llama-3-70b"},
-		{"deepseek prefix stripped", "deepseek/deepseek-r1", "deepseek-r1"},
+		{"openai prefix stripped", "openai/gpt-6.2-sol", "gpt-6.2-sol"},
+		{"anthropic prefix stripped", "anthropic/claude-opus-5.5", "claude-opus-5.5"},
+		{"google prefix stripped", "google/gemini-4-argon", "gemini-4-argon"},
+		{"meta prefix stripped", "meta/muse-spark-1.3", "muse-spark-1.3"},
+		{"deepseek prefix stripped", "deepseek/deepseek-v4-pro", "deepseek-v4-pro"},
 		{"unknown prefix kept", "mistral/mistral-large", "mistral/mistral-large"},
-		{"no prefix", "gpt-4o", "gpt-4o"},
+		{"no prefix", "gpt-6.2-sol", "gpt-6.2-sol"},
 		{"long model truncated", "openai/this-is-a-very-long-model-name-that-exceeds-limit", "this-is-a-very-long-mo..."},
 	}
 	for _, tt := range tests {
@@ -134,8 +134,8 @@ func TestHelperTruncateModelShort(t *testing.T) {
 		model string
 		want  string
 	}{
-		{"xiaomi stripped", "xiaomi/megrez-3b", "megrez-3b"},
-		{"x-ai stripped", "x-ai/grok-2", "grok-2"},
+		{"xiaomi stripped", "xiaomi/mimo-v2.6-flash", "mimo-v2.6-flash"},
+		{"x-ai stripped", "x-ai/grok-4.7", "grok-4.7"},
 		{"long model truncated to 20", "openai/this-is-a-very-long-model-name", "this-is-a-very-lo..."},
 	}
 	for _, tt := range tests {
@@ -155,11 +155,11 @@ func TestHelperFormatModelWithLabel(t *testing.T) {
 		label string
 		want  string
 	}{
-		{"both present", "openai/gpt-4o", "primary", "gpt-4o (primary)"},
-		{"model only", "openai/gpt-4o", "", "gpt-4o"},
+		{"both present", "openai/gpt-6.2-sol", "primary", "gpt-6.2-sol (primary)"},
+		{"model only", "openai/gpt-6.2-sol", "", "gpt-6.2-sol"},
 		{"label only", "", "captain", "captain"},
 		{"both empty", "", "", ""},
-		{"long label truncated", "openai/gpt-4o", "this-is-a-very-long-label-name", "gpt-4o (this-is-a-very-lo...)"},
+		{"long label truncated", "openai/gpt-6.2-sol", "this-is-a-very-long-label-name", "gpt-6.2-sol (this-is-a-very-lo...)"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

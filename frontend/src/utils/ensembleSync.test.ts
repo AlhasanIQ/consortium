@@ -31,7 +31,7 @@ describe('buildExecutionRequest', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-5-mini',
+              model: 'openai/gpt-6.1-terra',
               systemPrompt: 'Answer {{user_prompt}}; preserve {{bookname}}.',
               userPrompt: 'Use the explicit user prompt',
             },
@@ -66,7 +66,7 @@ describe('buildExecutionRequest', () => {
           type: 'agent',
           label: 'MiMo',
           config: {
-            model: 'xiaomi/mimo-v2-flash',
+            model: 'xiaomi/mimo-v2.6-flash',
             systemPrompt: 'solve {{user_prompt}}',
             temperature: 0.2,
             maxTokens: -1,
@@ -86,7 +86,7 @@ describe('buildExecutionRequest', () => {
             name: 'synthesized_response',
             aggregationMethod: 'synthesis',
             aggregationConfig: {
-              model: 'minimax/minimax-m2.5',
+              model: 'minimax/minimax-m3',
               system_prompt: 'synthesize',
               prompt: '{{responses}}',
               temperature: 0,
@@ -123,7 +123,7 @@ describe('buildExecutionRequest', () => {
         data: {
           type: 'agent',
           label: 'Bare',
-          config: { model: 'openai/gpt-4o-mini', systemPrompt: 'hi' },
+          config: { model: 'openai/gpt-6-luna', systemPrompt: 'hi' },
         },
       },
     ]);
@@ -149,7 +149,7 @@ describe('buildExecutionRequest', () => {
             type: 'agent',
             label: 'Agent A',
             config: {
-              model: 'xiaomi/mimo-v2-flash',
+              model: 'xiaomi/mimo-v2.6-flash',
               systemPrompt: 'solve {{user_prompt}}',
               maxTokens: -1,
               timeoutSeconds: 180,
@@ -167,7 +167,7 @@ describe('buildExecutionRequest', () => {
               name: 'Synthesis Aggregation',
               aggregationMethod: 'synthesis',
               aggregationConfig: {
-                model: 'minimax/minimax-m2.5',
+                model: 'minimax/minimax-m3',
                 system_prompt: 'synthesize',
                 prompt: '{{responses}}',
                 temperature: 0,

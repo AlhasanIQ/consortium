@@ -48,16 +48,13 @@ const getProviderColor = (provider: string, model?: string): string => {
 const getDisplayName = (model: string): string => {
   const modelLower = model.toLowerCase();
   if (modelLower.includes('claude')) return 'Claude';
-  if (modelLower.includes('gpt-4')) return 'GPT-4';
-  if (modelLower.includes('gpt-3')) return 'GPT-3.5';
+  if (modelLower.includes('gpt')) return 'GPT';
   if (modelLower.includes('gemini')) return 'Gemini';
-  if (modelLower.includes('llama')) return 'Llama';
+  if (modelLower.includes('muse')) return 'Muse';
   if (modelLower.includes('mistral')) return 'Mistral';
   if (modelLower.includes('deepseek')) return 'DeepSeek';
   if (modelLower.includes('grok')) return 'Grok';
   if (modelLower.includes('qwen')) return 'Qwen';
-  if (modelLower.includes('o1')) return 'o1';
-  if (modelLower.includes('o3')) return 'o3';
 
   const parts = model.split('/');
   const modelName = parts[parts.length - 1];

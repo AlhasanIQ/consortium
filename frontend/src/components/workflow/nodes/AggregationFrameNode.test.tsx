@@ -125,7 +125,7 @@ describe('compiled aggregation preview nodes', () => {
         config: {
           ...previewConfig,
           alias: 'agg--review-agent-a-agent-b',
-          model: 'deepseek/deepseek-v4-flash',
+          model: 'deepseek/deepseek-v4.1-flash',
         },
       },
       'agg--review-agent-a-agent-b',
@@ -134,7 +134,7 @@ describe('compiled aggregation preview nodes', () => {
     expect(html).toContain('data-testid="workflow-node-agent"');
     expect(html).toContain('Compiled preview');
     expect(html).toContain('aggregation-peer-matrix');
-    expect(html).toContain('deepseek/deepseek-v4-flash');
+    expect(html).toContain('deepseek/deepseek-v4.1-flash');
   });
 
   it('shows a single preview source badge on operation nodes', () => {

@@ -109,6 +109,7 @@ func truncateModel(model string) string {
 	model = strings.TrimPrefix(model, "anthropic/")
 	model = strings.TrimPrefix(model, "google/")
 	model = strings.TrimPrefix(model, "meta-llama/")
+	model = strings.TrimPrefix(model, "meta/")
 	model = strings.TrimPrefix(model, "deepseek/")
 	return truncate(model, 25)
 }
@@ -119,6 +120,7 @@ func truncateModelShort(model string) string {
 	model = strings.TrimPrefix(model, "anthropic/")
 	model = strings.TrimPrefix(model, "google/")
 	model = strings.TrimPrefix(model, "meta-llama/")
+	model = strings.TrimPrefix(model, "meta/")
 	model = strings.TrimPrefix(model, "deepseek/")
 	model = strings.TrimPrefix(model, "xiaomi/")
 	model = strings.TrimPrefix(model, "x-ai/")

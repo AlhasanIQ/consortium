@@ -1872,7 +1872,7 @@ func TestConvertBenchRunResult_RoundTrip(t *testing.T) {
 						Predicted:            "A",
 						ParseOK:              true,
 						ContractNodeID:       "agent",
-						ContractModel:        "gpt-4",
+						ContractModel:        "gpt-6.2-sol",
 						ContractFinishReason: "stop",
 					},
 				},
@@ -1916,7 +1916,7 @@ func TestConvertBenchRunResult_RoundTrip(t *testing.T) {
 	if attempt.ContractNodeID != "agent" {
 		t.Errorf("attempt.ContractNodeID = %q", attempt.ContractNodeID)
 	}
-	if attempt.ContractModel != "gpt-4" {
+	if attempt.ContractModel != "gpt-6.2-sol" {
 		t.Errorf("attempt.ContractModel = %q", attempt.ContractModel)
 	}
 }

@@ -68,7 +68,7 @@ function syntheticResult(): Node<NodeData> {
         name: 'synthesized_response',
         aggregationMethod: 'synthesis',
         aggregationConfig: {
-          model: 'minimax/minimax-m2.5',
+          model: 'minimax/minimax-m3',
           system_prompt: 'You synthesize the strongest answer from all responses.',
           prompt: 'Question: {{prompt}}\n\nResponses:\n{{responses}}\n\nProduce one best answer.',
           temperature: 0,
@@ -110,7 +110,7 @@ function aggregationConfigFor(method: AggregationMethod): AggregationConfig {
       };
     case 'debate_decide':
       return {
-        judge_model: 'openai/gpt-5-mini',
+        judge_model: 'openai/gpt-6.1-terra',
         system_prompt: 'You judge competing answer camps.',
         prompt: 'Question: {{prompt}}\n\n{{camps}}\n\nPick a winner.',
         extraction_strategy: 'regex',
@@ -121,7 +121,7 @@ function aggregationConfigFor(method: AggregationMethod): AggregationConfig {
       };
     case 'judge':
       return {
-        judge_model: 'openai/gpt-5-mini',
+        judge_model: 'openai/gpt-6.1-terra',
         system_prompt: 'You judge competing responses.',
         prompt: 'Question: {{prompt}}\n\n{{responses}}\n\nPick a winner.',
         temperature: 0,
@@ -130,7 +130,7 @@ function aggregationConfigFor(method: AggregationMethod): AggregationConfig {
       };
     case 'scoring':
       return {
-        scoring_model: 'openai/gpt-5-mini',
+        scoring_model: 'openai/gpt-6.1-terra',
         system_prompt: 'You score responses against the rubric.',
         prompt: 'Question: {{prompt}}\n\nResponse: {{response}}\n\nRubric:\n{{rubric}}',
         temperature: 0,
@@ -139,7 +139,7 @@ function aggregationConfigFor(method: AggregationMethod): AggregationConfig {
       };
     case 'synthesis':
       return {
-        model: 'openai/gpt-5-mini',
+        model: 'openai/gpt-6.1-terra',
         system_prompt: 'You synthesize the strongest answer from all responses.',
         prompt: 'Question: {{prompt}}\n\nResponses:\n{{responses}}\n\nProduce one answer.',
         temperature: 0,
@@ -171,8 +171,8 @@ function builderAggregationMacroPayload(method: AggregationMethod) {
         config: { name: 'input', schema: { user_prompt: { type: 'text', required: true } } },
       },
     },
-    agentNode('agent-a', 'openai/gpt-4o-mini'),
-    agentNode('agent-b', 'anthropic/claude-sonnet-4.5'),
+    agentNode('agent-a', 'openai/gpt-6-luna'),
+    agentNode('agent-b', 'anthropic/claude-sonnet-5.5'),
     {
       id: `agg-${method}`,
       type: 'aggregation',
@@ -206,8 +206,8 @@ const PAYLOADS: Record<string, () => unknown> = {
   // Ensemble path: multi-agent fan-out into a synthesis result node.
   'ensemble-synthesis': () => {
     const nodes = [
-      agentNode('agent-a', 'xiaomi/mimo-v2-flash'),
-      agentNode('agent-b', 'moonshotai/kimi-k2.7-code'),
+      agentNode('agent-a', 'xiaomi/mimo-v2.6-flash'),
+      agentNode('agent-b', 'moonshotai/kimi-k3.1-pro'),
       syntheticResult(),
     ];
     const file: WorkflowFileFormat = {
@@ -235,7 +235,7 @@ const PAYLOADS: Record<string, () => unknown> = {
           config: { name: 'input', schema: { user_prompt: { type: 'text', required: true } } },
         },
       },
-      agentNode('agent-1', 'openai/gpt-4o-mini'),
+      agentNode('agent-1', 'openai/gpt-6-luna'),
       {
         id: 'result-1',
         type: 'result',

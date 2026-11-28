@@ -620,8 +620,8 @@ func TestValidateModels(t *testing.T) {
 	mockProvider := NewMockProvider("test")
 	mockProvider.models = []providers.Model{
 		{
-			ID:         "gpt-4",
-			Name:       "GPT-4",
+			ID:         "gpt-6.2-sol",
+			Name:       "GPT-6.2 Sol",
 			Provider:   "test",
 			InputCost:  0.03,
 			OutputCost: 0.06,
@@ -638,7 +638,7 @@ func TestValidateModels(t *testing.T) {
 	}{
 		{
 			name:        "valid model",
-			model:       "gpt-4",
+			model:       "gpt-6.2-sol",
 			expectValid: true,
 		},
 		{
@@ -1569,7 +1569,7 @@ func TestValidateAggregationConfigsPeerMatrix(t *testing.T) {
 	}{
 		{
 			name:               "rejects judge_model in peer_matrix config",
-			aggregationConfig:  withPeerMatrixConfig(map[string]interface{}{"judge_model": "openai/gpt-4o-mini"}),
+			aggregationConfig:  withPeerMatrixConfig(map[string]interface{}{"judge_model": "openai/gpt-6-luna"}),
 			step2Model:         "mock-model",
 			expectValid:        false,
 			expectErrorContain: "does not support judge_model",
@@ -1593,7 +1593,7 @@ func TestValidateAggregationConfigsPeerMatrix(t *testing.T) {
 			aggregationConfig: withPeerMatrixConfig(map[string]interface{}{
 				"eval_prompt":  "review {{rubric}}",
 				"rubric_mode":  "dynamic",
-				"rubric_model": "z-ai/glm-5",
+				"rubric_model": "z-ai/glm-5.3",
 			}),
 			step2Model:  "mock-model",
 			expectValid: true,

@@ -124,7 +124,7 @@ func TestWorkflowFromWorkflowFile_SimpleAgentResult(t *testing.T) {
 		"id":   "wf-simple",
 		"name": "Simple Workflow",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
 			resultNode("result-1"),
 		},
 		"edges": []interface{}{
@@ -168,7 +168,7 @@ func TestWorkflowFromWorkflowFile_InputNodeIsSkipped(t *testing.T) {
 					},
 				},
 			},
-			agentNode("agent-1", "openai/gpt-4o-mini", 512),
+			agentNode("agent-1", "openai/gpt-6-luna", 512),
 			resultNode("result-1"),
 		},
 		"edges": []interface{}{
@@ -240,7 +240,7 @@ func TestWorkflowFromWorkflowFile_AgentMissingMaxTokens(t *testing.T) {
 					"label": "Agent",
 					"config": map[string]interface{}{
 						"name":  "Agent 1",
-						"model": "openai/gpt-4o-mini",
+						"model": "openai/gpt-6-luna",
 						// maxTokens omitted
 					},
 				},
@@ -284,7 +284,7 @@ func TestWorkflowFromWorkflowFile_DefaultWorkflowName(t *testing.T) {
 		// no "name" field
 		"id": "wf-noname",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 128),
+			agentNode("agent-1", "openai/gpt-6-luna", 128),
 			resultNode("result-1"),
 		},
 		"edges": []interface{}{
@@ -308,7 +308,7 @@ func TestWorkflowFromWorkflowFile_InputValuesIgnoredWithoutInputNode(t *testing.
 		"id":   "wf-no-input-node",
 		"name": "No Input Node",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
 			resultNode("result-1"),
 		},
 		"edges": []interface{}{
@@ -332,7 +332,7 @@ func TestWorkflowFromWorkflowFile_EdgeWithEmptySourceOrTarget(t *testing.T) {
 		"id":   "wf-bad-edge",
 		"name": "Bad Edge",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
 			resultNode("result-1"),
 		},
 		"edges": []interface{}{
@@ -505,7 +505,7 @@ func TestWorkflowFromWorkflowFile_TemperatureSetOnNode(t *testing.T) {
 					"label": "Agent",
 					"config": map[string]interface{}{
 						"name":        "Agent 1",
-						"model":       "openai/gpt-4o-mini",
+						"model":       "openai/gpt-6-luna",
 						"maxTokens":   256,
 						"temperature": temp,
 					},
@@ -539,8 +539,8 @@ func TestWorkflowFromWorkflowFile_ResultNodeAggregation(t *testing.T) {
 		"id":   "wf-agg",
 		"name": "Aggregation Test",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
-			agentNode("agent-2", "openai/gpt-4o-mini", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
+			agentNode("agent-2", "openai/gpt-6-luna", 256),
 			map[string]interface{}{
 				"id":   "result-1",
 				"type": "result",
@@ -597,10 +597,10 @@ func TestWorkflowFromWorkflowFile_AggregationMacroNode(t *testing.T) {
 		"id":   "wf-agg-macro",
 		"name": "Aggregation Macro Test",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
-			agentNode("agent-2", "anthropic/claude-sonnet-4.5", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
+			agentNode("agent-2", "anthropic/claude-sonnet-5.5", 256),
 			aggregationNode("agg-judge", "judge", map[string]interface{}{
-				"judge_model":   "openai/gpt-5-mini",
+				"judge_model":   "openai/gpt-6.1-terra",
 				"system_prompt": "Judge.",
 				"prompt":        "{{responses}}",
 				"temperature":   float64(0),
@@ -650,8 +650,8 @@ func TestWorkflowFromWorkflowFile_AggregationMacroNode(t *testing.T) {
 	if aggNode.AggregationMethod != "judge" {
 		t.Errorf("AggregationMethod = %q, want judge", aggNode.AggregationMethod)
 	}
-	if got := aggNode.AggregationConfig["judge_model"]; got != "openai/gpt-5-mini" {
-		t.Errorf("judge_model = %v, want openai/gpt-5-mini", got)
+	if got := aggNode.AggregationConfig["judge_model"]; got != "openai/gpt-6.1-terra" {
+		t.Errorf("judge_model = %v, want openai/gpt-6.1-terra", got)
 	}
 	if got := aggNode.Metadata["presentation_result_id"]; got != "final-result" {
 		t.Errorf("presentation_result_id = %v, want final-result", got)
@@ -677,7 +677,7 @@ func TestWorkflowFromWorkflowFile_AggregationMacroNode(t *testing.T) {
 
 func TestWorkflowFromWorkflowFile_AggregationMacroNodeWithWorkflowID(t *testing.T) {
 	agg := aggregationNode("agg-judge", "judge", map[string]interface{}{
-		"judge_model":   "openai/gpt-5-mini",
+		"judge_model":   "openai/gpt-6.1-terra",
 		"system_prompt": "Judge.",
 		"prompt":        "{{responses}}",
 		"temperature":   float64(0),
@@ -689,8 +689,8 @@ func TestWorkflowFromWorkflowFile_AggregationMacroNodeWithWorkflowID(t *testing.
 		"id":   "wf-agg-ref",
 		"name": "Aggregation Macro Ref Test",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
-			agentNode("agent-2", "anthropic/claude-sonnet-4.5", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
+			agentNode("agent-2", "anthropic/claude-sonnet-5.5", 256),
 			agg,
 			map[string]interface{}{
 				"id":   "final-result",
@@ -738,8 +738,8 @@ func TestWorkflowFromWorkflowFile_AggregationMacroNodeWithWorkflowID(t *testing.
 	if aggNode.AggregationMethod != workflow.AggMethodJudge {
 		t.Fatalf("AggregationMethod = %q, want judge", aggNode.AggregationMethod)
 	}
-	if got := aggNode.AggregationConfig["judge_model"]; got != "openai/gpt-5-mini" {
-		t.Errorf("judge_model = %v, want openai/gpt-5-mini", got)
+	if got := aggNode.AggregationConfig["judge_model"]; got != "openai/gpt-6.1-terra" {
+		t.Errorf("judge_model = %v, want openai/gpt-6.1-terra", got)
 	}
 	if got := aggNode.Metadata["presentation_result_id"]; got != "final-result" {
 		t.Errorf("presentation_result_id = %v, want final-result", got)
@@ -755,8 +755,8 @@ func TestWorkflowFromWorkflowFile_AggregationMacroMajorityVoteNormalizesTieBreak
 		"id":   "wf-agg-vote",
 		"name": "Aggregation Vote Test",
 		"nodes": []interface{}{
-			agentNode("agent-1", "openai/gpt-4o-mini", 256),
-			agentNode("agent-2", "openai/gpt-4o-mini", 256),
+			agentNode("agent-1", "openai/gpt-6-luna", 256),
+			agentNode("agent-2", "openai/gpt-6-luna", 256),
 			aggregationNode("agg-vote", "majority_vote", map[string]interface{}{
 				"extraction_strategy": "regex",
 				"extraction_pattern":  "Answer:\\s*([A-D])",
@@ -794,7 +794,7 @@ func TestWorkflowFromWorkflowFile_ForkedAggregationConditionalBranchesStayInline
 		"id":   "wf-forked-conditional",
 		"name": "Forked Conditional",
 		"nodes": []interface{}{
-			agentNode("candidate-a", "openai/gpt-4o-mini", maxTokens),
+			agentNode("candidate-a", "openai/gpt-6-luna", maxTokens),
 			map[string]interface{}{
 				"id":   "fork--format-candidates",
 				"type": "operation",
@@ -832,7 +832,7 @@ func TestWorkflowFromWorkflowFile_ForkedAggregationConditionalBranchesStayInline
 					"label": "tie synthesis",
 					"config": map[string]interface{}{
 						"name":                      "tie synthesis",
-						"model":                     "openai/gpt-4o-mini",
+						"model":                     "openai/gpt-6-luna",
 						"systemPrompt":              "Synthesize.",
 						"userPrompt":                "{{fork--format-candidates}}",
 						"maxTokens":                 maxTokens,
@@ -929,7 +929,7 @@ func TestWorkflowFromWorkflowFile_DataTypeOverridesNodeType(t *testing.T) {
 					"label": "Agent",
 					"config": map[string]interface{}{
 						"name":      "Agent 1",
-						"model":     "openai/gpt-4o-mini",
+						"model":     "openai/gpt-6-luna",
 						"maxTokens": 256,
 					},
 				},

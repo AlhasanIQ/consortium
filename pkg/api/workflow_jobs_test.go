@@ -42,7 +42,7 @@ func TestMapWorkflowNodesToResponse_CoreFieldsAlwaysPresent(t *testing.T) {
 			TokensOutput:  20,
 			Cost:          0.0015,
 			LatencyMs:     123.4,
-			Model:         "gpt-4o",
+			Model:         "gpt-6.2-sol",
 			ErrorMessage:  "",
 			Prompt:        "the prompt text",
 			Metadata:      `{"key":"val"}`,
@@ -77,8 +77,8 @@ func TestMapWorkflowNodesToResponse_CoreFieldsAlwaysPresent(t *testing.T) {
 	if m["status"] != "completed" {
 		t.Errorf("status = %v, want completed", m["status"])
 	}
-	if m["model"] != "gpt-4o" {
-		t.Errorf("model = %v, want gpt-4o", m["model"])
+	if m["model"] != "gpt-6.2-sol" {
+		t.Errorf("model = %v, want gpt-6.2-sol", m["model"])
 	}
 }
 

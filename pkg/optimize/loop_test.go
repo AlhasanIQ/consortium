@@ -411,12 +411,12 @@ func TestClassifyOutcome_Extended(t *testing.T) {
 func TestExtractParamValuesFromWorkflow(t *testing.T) {
 	wfJSON := json.RawMessage(`{
 		"nodes": [
-			{"id": "agent-a", "data": {"config": {"model": "gpt-4", "temperature": 0.7}}}
+			{"id": "agent-a", "data": {"config": {"model": "gpt-6.2-sol", "temperature": 0.7}}}
 		]
 	}`)
 	spec := &OptimizeSpec{
 		Params: []ParamDeclaration{
-			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-4"}},
+			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-6.2-sol"}},
 			{Path: "nodes[agent-a].data.config.temperature", Type: ParamTypeFloat, Range: &ParamRange{Min: 0, Max: 1}},
 		},
 	}
@@ -428,8 +428,8 @@ func TestExtractParamValuesFromWorkflow(t *testing.T) {
 	if len(values) != 2 {
 		t.Fatalf("expected 2 values, got %d", len(values))
 	}
-	if values["nodes[agent-a].data.config.model"] != `"gpt-4"` {
-		t.Errorf("model = %q, want %q", values["nodes[agent-a].data.config.model"], `"gpt-4"`)
+	if values["nodes[agent-a].data.config.model"] != `"gpt-6.2-sol"` {
+		t.Errorf("model = %q, want %q", values["nodes[agent-a].data.config.model"], `"gpt-6.2-sol"`)
 	}
 	if values["nodes[agent-a].data.config.temperature"] != "0.7" {
 		t.Errorf("temperature = %q, want %q", values["nodes[agent-a].data.config.temperature"], "0.7")

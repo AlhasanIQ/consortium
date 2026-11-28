@@ -186,10 +186,10 @@ func e2eProviderModels() []providers.Model {
 		"mock/judge",
 		"mock/debate",
 		"mock/scorer",
-		"deepseek/deepseek-v4-flash",
+		"deepseek/deepseek-v4.1-flash",
 		"deepseek/deepseek-v4-pro",
 		"minimax/minimax-m3",
-		"xiaomi/mimo-v2.5",
+		"xiaomi/mimo-v2.6-flash",
 	}
 	models := make([]providers.Model, 0, len(modelIDs))
 	for _, id := range modelIDs {

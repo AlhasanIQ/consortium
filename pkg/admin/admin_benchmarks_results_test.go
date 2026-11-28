@@ -402,7 +402,7 @@ func TestExtractContractNodeDiagnosticsFound(t *testing.T) {
 		{
 			NodeID: "contract-node",
 			Metadata: map[string]interface{}{
-				"model":             "gpt-4o",
+				"model":             "gpt-6.2-sol",
 				"finish_reason":     "stop",
 				"max_tokens":        1024,
 				"extraction_method": "tool_call",
@@ -414,8 +414,8 @@ func TestExtractContractNodeDiagnosticsFound(t *testing.T) {
 	if diag.NodeID != "contract-node" {
 		t.Errorf("expected NodeID=contract-node, got %q", diag.NodeID)
 	}
-	if diag.Model != "gpt-4o" {
-		t.Errorf("expected Model=gpt-4o, got %q", diag.Model)
+	if diag.Model != "gpt-6.2-sol" {
+		t.Errorf("expected Model=gpt-6.2-sol, got %q", diag.Model)
 	}
 	if diag.FinishReason != "stop" {
 		t.Errorf("expected FinishReason=stop, got %q", diag.FinishReason)
@@ -452,7 +452,7 @@ func TestApplyContractNodeDiagnosticsPopulates(t *testing.T) {
 	attempt := &bench.AttemptDetail{}
 	diag := contractNodeDiagnostics{
 		NodeID:           "contract-node",
-		Model:            "gpt-4o",
+		Model:            "gpt-6.2-sol",
 		FinishReason:     "stop",
 		MaxTokens:        512,
 		TokensOutput:     200,
@@ -463,8 +463,8 @@ func TestApplyContractNodeDiagnosticsPopulates(t *testing.T) {
 	if attempt.ContractNodeID != "contract-node" {
 		t.Errorf("expected ContractNodeID=contract-node, got %q", attempt.ContractNodeID)
 	}
-	if attempt.ContractModel != "gpt-4o" {
-		t.Errorf("expected ContractModel=gpt-4o, got %q", attempt.ContractModel)
+	if attempt.ContractModel != "gpt-6.2-sol" {
+		t.Errorf("expected ContractModel=gpt-6.2-sol, got %q", attempt.ContractModel)
 	}
 	if attempt.ContractFinishReason != "stop" {
 		t.Errorf("expected ContractFinishReason=stop, got %q", attempt.ContractFinishReason)
@@ -496,7 +496,7 @@ func TestEnrichContractFailureDetailsPopulatesDiagnostic(t *testing.T) {
 	attempt := &bench.AttemptDetail{
 		FailureReason:            bench.FailureReasonEmptyFinalOutput,
 		ContractNodeID:           "contract-node",
-		ContractModel:            "gpt-4o",
+		ContractModel:            "gpt-6.2-sol",
 		ContractFinishReason:     "length",
 		ContractTokensOutput:     200,
 		ContractMaxTokens:        256,
@@ -509,7 +509,7 @@ func TestEnrichContractFailureDetailsPopulatesDiagnostic(t *testing.T) {
 	if !strings.Contains(attempt.ContractDiagnostic, "contract_node=contract-node") {
 		t.Errorf("expected contract_node in diagnostic, got %q", attempt.ContractDiagnostic)
 	}
-	if !strings.Contains(attempt.ContractDiagnostic, "model=gpt-4o") {
+	if !strings.Contains(attempt.ContractDiagnostic, "model=gpt-6.2-sol") {
 		t.Errorf("expected model in diagnostic, got %q", attempt.ContractDiagnostic)
 	}
 	// Error field should be populated for empty_final_output

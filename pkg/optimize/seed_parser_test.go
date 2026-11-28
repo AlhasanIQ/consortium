@@ -15,7 +15,7 @@ func TestParseSeedOptimizeSpec_ValidFull(t *testing.T) {
 				"id": "agent-a",
 				"data": map[string]interface{}{
 					"config": map[string]interface{}{
-						"model":  "gpt-4",
+						"model":  "gpt-6.2-sol",
 						"prompt": "You are helpful.",
 					},
 				},
@@ -26,7 +26,7 @@ func TestParseSeedOptimizeSpec_ValidFull(t *testing.T) {
 				map[string]interface{}{
 					"path":       "nodes[agent-a].data.config.model",
 					"type":       "model",
-					"candidates": []interface{}{"gpt-4", "claude-3"},
+					"candidates": []interface{}{"gpt-6.2-sol", "claude-sonnet-5.5"},
 				},
 			},
 			"objectives": []interface{}{

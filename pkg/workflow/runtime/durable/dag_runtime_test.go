@@ -599,7 +599,7 @@ func TestDAGRuntime_Start_WorkflowContextEnrichedWithModel(t *testing.T) {
 			{
 				ID:          "n1",
 				Type:        workflow.NodeTypePrompt,
-				Model:       "gpt-4o",
+				Model:       "gpt-6.2-sol",
 				Prompt:      "test",
 				RetryPolicy: &workflow.RetryPolicy{MaxAttempts: 1},
 			},

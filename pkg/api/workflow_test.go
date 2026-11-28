@@ -1225,13 +1225,13 @@ func TestHandleGetJobConfig(t *testing.T) {
 	wf := workflow.Workflow{
 		ID: "test-wf-config", Name: "Config Test",
 		Nodes: []*workflow.Node{
-			{ID: "s1", Type: workflow.NodeTypePrompt, Model: "gpt-4o", Prompt: "Hello", Temperature: providers.Float64Ptr(0.5), MaxTokens: 2000},
+			{ID: "s1", Type: workflow.NodeTypePrompt, Model: "gpt-6.2-sol", Prompt: "Hello", Temperature: providers.Float64Ptr(0.5), MaxTokens: 2000},
 		},
 		Edges: []*workflow.Edge{},
 	}
 	requestData, _ := json.Marshal(wf)
 	jobWithConfig := createTestJob(t, db, "completed", func(j *storage.Job) {
-		j.Model = "gpt-4o"
+		j.Model = "gpt-6.2-sol"
 		j.RequestData = string(requestData)
 		j.WorkflowID = "test-wf-config"
 	})
@@ -1251,8 +1251,8 @@ func TestHandleGetJobConfig(t *testing.T) {
 			t.Fatal("Expected non-empty nodes array")
 		}
 		node := nodes[0].(map[string]interface{})
-		if node["model"] != "gpt-4o" {
-			t.Errorf("Expected model gpt-4o, got %v", node["model"])
+		if node["model"] != "gpt-6.2-sol" {
+			t.Errorf("Expected model gpt-6.2-sol, got %v", node["model"])
 		}
 		if node["temperature"] != 0.5 {
 			t.Errorf("Expected temperature 0.5, got %v", node["temperature"])
@@ -1283,21 +1283,21 @@ func TestHandleConfigDiff(t *testing.T) {
 
 	wf1 := workflow.Workflow{
 		ID:    "wf1",
-		Nodes: []*workflow.Node{{ID: "s1", Type: workflow.NodeTypePrompt, Model: "gpt-4o", Temperature: providers.Float64Ptr(0.5)}},
+		Nodes: []*workflow.Node{{ID: "s1", Type: workflow.NodeTypePrompt, Model: "gpt-6.2-sol", Temperature: providers.Float64Ptr(0.5)}},
 	}
 	wf2 := workflow.Workflow{
 		ID:    "wf2",
-		Nodes: []*workflow.Node{{ID: "s1", Type: workflow.NodeTypePrompt, Model: "claude-3.5-sonnet", Temperature: providers.Float64Ptr(0.9)}},
+		Nodes: []*workflow.Node{{ID: "s1", Type: workflow.NodeTypePrompt, Model: "claude-sonnet-5.5", Temperature: providers.Float64Ptr(0.9)}},
 	}
 	reqData1, _ := json.Marshal(wf1)
 	reqData2, _ := json.Marshal(wf2)
 
 	job1 := createTestJob(t, db, "completed", func(j *storage.Job) {
-		j.Model = "gpt-4o"
+		j.Model = "gpt-6.2-sol"
 		j.RequestData = string(reqData1)
 	})
 	job2 := createTestJob(t, db, "completed", func(j *storage.Job) {
-		j.Model = "claude-3.5-sonnet"
+		j.Model = "claude-sonnet-5.5"
 		j.RequestData = string(reqData2)
 	})
 

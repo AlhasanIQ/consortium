@@ -19,7 +19,7 @@ func makeTestWorkflow(nodes []*Node, edges []*Edge, limits *CostLimits) *Workflo
 
 func TestComputeConfigHash_Deterministic(t *testing.T) {
 	wf := makeTestWorkflow([]*Node{
-		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-4o", Prompt: "Hello"},
+		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-6.2-sol", Prompt: "Hello"},
 	}, nil, nil)
 
 	hash1 := ComputeConfigHash(wf)
@@ -107,7 +107,7 @@ func TestComputeConfigHash_RetryPolicyAffectsExecutionIdentity(t *testing.T) {
 	base := makeTestWorkflow([]*Node{{
 		ID:          "s1",
 		Type:        NodeTypePrompt,
-		Model:       "openai/gpt-4o",
+		Model:       "openai/gpt-6.2-sol",
 		RetryPolicy: &RetryPolicy{MaxAttempts: 1},
 	}}, nil, nil)
 
@@ -144,7 +144,7 @@ func TestComputeConfigHash_RetryPolicyAffectsExecutionIdentity(t *testing.T) {
 			changed := makeTestWorkflow([]*Node{{
 				ID:          "s1",
 				Type:        NodeTypePrompt,
-				Model:       "openai/gpt-4o",
+				Model:       "openai/gpt-6.2-sol",
 				RetryPolicy: tt.policy,
 			}}, nil, nil)
 			if got := ComputeConfigHash(changed); got == baseHash {
@@ -238,11 +238,11 @@ func TestComputeConfigHash_ExcludesNameDescription(t *testing.T) {
 
 func TestComputeConfigHash_DifferentModel(t *testing.T) {
 	wf1 := makeTestWorkflow([]*Node{
-		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-4o"},
+		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-6.2-sol"},
 	}, nil, nil)
 
 	wf2 := makeTestWorkflow([]*Node{
-		{ID: "s1", Type: NodeTypePrompt, Model: "anthropic/claude-3.5-sonnet"},
+		{ID: "s1", Type: NodeTypePrompt, Model: "anthropic/claude-sonnet-5.5"},
 	}, nil, nil)
 
 	if ComputeConfigHash(wf1) == ComputeConfigHash(wf2) {

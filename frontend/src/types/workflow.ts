@@ -362,7 +362,7 @@ export interface WorkflowEdge {
 export const DEFAULT_PROMPT_TEMPERATURE = 0;
 export const DEFAULT_PROMPT_MAX_TOKENS = 1000;
 export const DEFAULT_PROMPT_TIMEOUT_SECONDS = 600;
-export const DEFAULT_MODEL = 'deepseek/deepseek-v4-flash';
+export const DEFAULT_MODEL = 'deepseek/deepseek-v4.1-flash';
 
 // resolveRetryPolicy produces an explicit retry_policy for submission. The
 // backend rejects nodes without one (no implicit defaults), so every converter

@@ -191,8 +191,8 @@ var benchmarkMathSelfConsistencyCheapSeed string
 //go:embed data/benchmark-math-multi-round-majority-pick-cheap.json
 var benchmarkMathDeliberationCheapSeed string
 
-//go:embed data/benchmark-math-baseline-deepseek-v4-flash-cheap.json
-var benchmarkMathBaselineDeepSeekV4FlashCheapSeed string
+//go:embed data/benchmark-math-baseline-deepseek-flash-cheap.json
+var benchmarkMathBaselineDeepSeekFlashCheapSeed string
 
 //go:embed data/benchmark-math-baseline-minimax-cheap.json
 var benchmarkMathBaselineMinimaxCheapSeed string
@@ -202,8 +202,8 @@ var benchmarkMathBaselineMimoCheapSeed string
 
 // Single-model baselines
 //
-//go:embed data/benchmark-baseline-deepseek-v4-flash-cheap.json
-var benchmarkBaselineDeepSeekV4FlashCheapSeed string
+//go:embed data/benchmark-baseline-deepseek-flash-cheap.json
+var benchmarkBaselineDeepSeekFlashCheapSeed string
 
 //go:embed data/benchmark-baseline-minimax-cheap.json
 var benchmarkBaselineMinimaxCheapSeed string
@@ -334,11 +334,11 @@ func GetAllJSON() []string {
 			benchmarkMathCampDebateCheapSeed,
 			benchmarkMathSelfConsistencyCheapSeed,
 			benchmarkMathDeliberationCheapSeed,
-			benchmarkMathBaselineDeepSeekV4FlashCheapSeed,
+			benchmarkMathBaselineDeepSeekFlashCheapSeed,
 			benchmarkMathBaselineMinimaxCheapSeed,
 			benchmarkMathBaselineMimoCheapSeed,
 			// Single-model baselines
-			benchmarkBaselineDeepSeekV4FlashCheapSeed,
+			benchmarkBaselineDeepSeekFlashCheapSeed,
 			benchmarkBaselineMinimaxCheapSeed,
 			benchmarkBaselineMimoCheapSeed,
 		}

@@ -63,309 +63,289 @@ func (p *OpenRouterProvider) RefreshModels(ctx context.Context) error {
 
 // staticModels returns the hardcoded fallback model list.
 // Used as the initial cache seed before the first API refresh completes.
+// It lists the newest generation of each model family; context lengths, prices
+// and output limits are the values from the OpenRouter model catalogue
+// (2026-11-28) and are replaced by live values on the first refresh.
 func staticModels() []Model {
 	return []Model{
-		// === PLATFORM DEFAULT ===
-
+		// === Platform default (keep first) ===
 		{
-			ID:         "deepseek/deepseek-v4-flash",
-			Name:       "DeepSeek V4 Flash",
+			ID:         "deepseek/deepseek-v4.1-flash",
+			Name:       "DeepSeek V4.1 Flash",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.09 / 1000000, // $0.09 per million tokens
-			OutputCost: 0.18 / 1000000, // $0.18 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1048576,
+			InputCost:  0.051 / 1000000, // $0.051 per million tokens
+			OutputCost: 0.567 / 1000000, // $0.567 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
 
-		// === TOP 20 BY USAGE (Feb 2026) ===
+		// === DeepSeek ===
+		{
+			ID:         "deepseek/deepseek-v4-pro",
+			Name:       "DeepSeek V4 Pro 0423",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
+			InputCost:  0.89 / 1000000,   // $0.89 per million tokens
+			OutputCost: 1.5069 / 1000000, // $1.5069 per million tokens
+			MaxTokens:  393216,
+			Available:  true,
+		},
 
-		// #1 - Claude Sonnet 4.5 (2.86T tokens)
+		// === OpenAI ===
 		{
-			ID:         "anthropic/claude-sonnet-4.5",
-			Name:       "Claude Sonnet 4.5",
+			ID:         "openai/gpt-6.2-astra",
+			Name:       "GPT-6.2 Astra",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  3.00 / 1000000,  // $3.00 per million tokens
-			OutputCost: 15.00 / 1000000, // $15.00 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1050000,
+			InputCost:  8.00 / 1000000,  // $8.00 per million tokens
+			OutputCost: 40.00 / 1000000, // $40.00 per million tokens
+			MaxTokens:  128000,
 			Available:  true,
 		},
-		// #2 - Gemini 3 Flash Preview (2.3T tokens)
 		{
-			ID:         "google/gemini-3-flash-preview",
-			Name:       "Gemini 3 Flash Preview",
+			ID:         "openai/gpt-6.2-sol",
+			Name:       "GPT-6.2 Sol",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.50 / 1000000, // $0.50 per million tokens
-			OutputCost: 3.00 / 1000000, // $3.00 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1050000,
+			InputCost:  2.00 / 1000000,  // $2.00 per million tokens
+			OutputCost: 10.00 / 1000000, // $10.00 per million tokens
+			MaxTokens:  128000,
 			Available:  true,
 		},
-		// #3 - Grok Code Fast 1 (1.94T tokens)
 		{
-			ID:         "x-ai/grok-code-fast-1",
-			Name:       "Grok Code Fast 1",
+			ID:         "openai/gpt-6.1-terra",
+			Name:       "GPT-6.1 Terra",
 			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.20 / 1000000, // $0.20 per million tokens
-			OutputCost: 1.50 / 1000000, // $1.50 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1050000,
+			InputCost:  1.00 / 1000000, // $1.00 per million tokens
+			OutputCost: 5.00 / 1000000, // $5.00 per million tokens
+			MaxTokens:  128000,
 			Available:  true,
 		},
-		// #4 - Claude Opus 4.5 (1.86T tokens)
 		{
-			ID:         "anthropic/claude-opus-4.5",
-			Name:       "Claude Opus 4.5",
+			ID:         "openai/gpt-6-luna",
+			Name:       "GPT-6 Luna",
 			Provider:   "openrouter",
-			ContextLen: 200000,
-			InputCost:  5.00 / 1000000,  // $5.00 per million tokens
-			OutputCost: 25.00 / 1000000, // $25.00 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1050000,
+			InputCost:  0.10 / 1000000, // $0.10 per million tokens
+			OutputCost: 0.50 / 1000000, // $0.50 per million tokens
+			MaxTokens:  128000,
 			Available:  true,
 		},
-		// #5 - DeepSeek V3.2 (1.74T tokens)
-		{
-			ID:         "deepseek/deepseek-v3.2",
-			Name:       "DeepSeek V3.2",
-			Provider:   "openrouter",
-			ContextLen: 256000,
-			InputCost:  0.14 / 1000000, // $0.14 per million tokens
-			OutputCost: 0.28 / 1000000, // $0.28 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #6 - Gemini 2.5 Flash (1.64T tokens)
-		{
-			ID:         "google/gemini-2.5-flash",
-			Name:       "Gemini 2.5 Flash",
-			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.075 / 1000000, // $0.075 per million tokens
-			OutputCost: 0.30 / 1000000,  // $0.30 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #7 - MiMo-V2-Flash FREE (1.57T tokens)
-		{
-			ID:         "xiaomi/mimo-v2-flash",
-			Name:       "Xiaomi: MiMo-V2-Flash",
-			Provider:   "openrouter",
-			ContextLen: 262144,
-			InputCost:  0.09 / 1000000, // $0.09 per million tokens
-			OutputCost: 0.29 / 1000000, // $0.29 per million tokens
-			MaxTokens:  4096,
-			Available:  true,
-		},
-		// #7b - MiMo-V2-Flash FREE (1.57T tokens)
-		{
-			ID:         "xiaomi/mimo-v2-flash:free",
-			Name:       "MiMo-V2-Flash (Free)",
-			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.00 / 1000000, // Free
-			OutputCost: 0.00 / 1000000, // Free
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #8 - Grok 4.1 Fast (1.21T tokens)
-		{
-			ID:         "x-ai/grok-4.1-fast",
-			Name:       "Grok 4.1 Fast",
-			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.30 / 1000000, // $0.30 per million tokens
-			OutputCost: 2.00 / 1000000, // $2.00 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #9 - Gemini 2.5 Flash Lite (1.17T tokens)
-		{
-			ID:         "google/gemini-2.5-flash-lite",
-			Name:       "Gemini 2.5 Flash Lite",
-			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.02 / 1000000, // $0.02 per million tokens
-			OutputCost: 0.10 / 1000000, // $0.10 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #10 - GPT OSS 120B (966B tokens)
 		{
 			ID:         "openai/gpt-oss-120b",
-			Name:       "GPT OSS 120B",
+			Name:       "gpt-oss-120b",
 			Provider:   "openrouter",
-			ContextLen: 128000,
+			ContextLen: 131072,
+			InputCost:  0.05 / 1000000, // $0.05 per million tokens
+			OutputCost: 0.25 / 1000000, // $0.25 per million tokens
+			MaxTokens:  117964,
+			Available:  true,
+		},
+
+		// === Anthropic ===
+		{
+			ID:         "anthropic/claude-fable-5.2",
+			Name:       "Claude Fable 5.2",
+			Provider:   "openrouter",
+			ContextLen: 1000000,
+			InputCost:  8.00 / 1000000,  // $8.00 per million tokens
+			OutputCost: 40.00 / 1000000, // $40.00 per million tokens
+			MaxTokens:  128000,
+			Available:  true,
+		},
+		{
+			ID:         "anthropic/claude-opus-5.5",
+			Name:       "Claude Opus 5.5",
+			Provider:   "openrouter",
+			ContextLen: 1000000,
+			InputCost:  4.00 / 1000000,  // $4.00 per million tokens
+			OutputCost: 20.00 / 1000000, // $20.00 per million tokens
+			MaxTokens:  128000,
+			Available:  true,
+		},
+		{
+			ID:         "anthropic/claude-sonnet-5.5",
+			Name:       "Claude Sonnet 5.5",
+			Provider:   "openrouter",
+			ContextLen: 1000000,
+			InputCost:  2.00 / 1000000,  // $2.00 per million tokens
+			OutputCost: 10.00 / 1000000, // $10.00 per million tokens
+			MaxTokens:  128000,
+			Available:  true,
+		},
+		{
+			ID:         "anthropic/claude-haiku-5.5",
+			Name:       "Claude Haiku 5.5",
+			Provider:   "openrouter",
+			ContextLen: 1000000,
 			InputCost:  0.10 / 1000000, // $0.10 per million tokens
-			OutputCost: 0.10 / 1000000, // $0.10 per million tokens
-			MaxTokens:  16384,
+			OutputCost: 0.50 / 1000000, // $0.50 per million tokens
+			MaxTokens:  128000,
 			Available:  true,
 		},
-		// #11 - Gemini 2.5 Pro (748B tokens)
+
+		// === Google ===
 		{
-			ID:         "google/gemini-2.5-pro",
-			Name:       "Gemini 2.5 Pro",
+			ID:         "google/gemini-4-argon",
+			Name:       "Gemini 4 Argon",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  1.25 / 1000000, // $1.25 per million tokens
-			OutputCost: 5.00 / 1000000, // $5.00 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1048576,
+			InputCost:  2.00 / 1000000,  // $2.00 per million tokens
+			OutputCost: 10.00 / 1000000, // $10.00 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
-		// #12 - MiniMax M2.1 (730B tokens)
 		{
-			ID:         "minimax/minimax-m2.1",
-			Name:       "MiniMax M2.1",
+			ID:         "google/gemini-4-hydrogen",
+			Name:       "Gemini 4 Hydrogen",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.10 / 1000000, // $0.10 per million tokens
-			OutputCost: 0.30 / 1000000, // $0.30 per million tokens
-			MaxTokens:  16384,
+			ContextLen: 1048576,
+			InputCost:  1.50 / 1000000, // $1.50 per million tokens
+			OutputCost: 7.50 / 1000000, // $7.50 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
-		// #13 - Gemini 3 Pro Preview (729B tokens)
 		{
-			ID:         "google/gemini-3-pro-preview",
-			Name:       "Gemini 3 Pro Preview",
+			ID:         "google/gemini-3.8-flash",
+			Name:       "Gemini 3.8 Flash",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  1.25 / 1000000, // $1.25 per million tokens
-			OutputCost: 5.00 / 1000000, // $5.00 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1048576,
+			InputCost:  0.825 / 1000000, // $0.825 per million tokens
+			OutputCost: 4.125 / 1000000, // $4.125 per million tokens
+			MaxTokens:  65536,
 			Available:  true,
 		},
-		// #14 - Gemini 2.0 Flash (701B tokens)
 		{
-			ID:         "google/gemini-2.0-flash-001",
-			Name:       "Gemini 2.0 Flash",
+			ID:         "google/gemini-3.5-flash-lite",
+			Name:       "Gemini 3.5 Flash Lite",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.075 / 1000000, // $0.075 per million tokens
-			OutputCost: 0.30 / 1000000,  // $0.30 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #15 - GLM 4.7 (622B tokens)
-		{
-			ID:         "z-ai/glm-4.7",
-			Name:       "GLM 4.7",
-			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.20 / 1000000, // $0.20 per million tokens
-			OutputCost: 0.60 / 1000000, // $0.60 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #16 - Grok 4 Fast (595B tokens)
-		{
-			ID:         "x-ai/grok-4-fast",
-			Name:       "Grok 4 Fast",
-			Provider:   "openrouter",
-			ContextLen: 128000,
+			ContextLen: 1048576,
 			InputCost:  0.30 / 1000000, // $0.30 per million tokens
-			OutputCost: 2.00 / 1000000, // $2.00 per million tokens
-			MaxTokens:  8192,
+			OutputCost: 2.50 / 1000000, // $2.50 per million tokens
+			MaxTokens:  65536,
 			Available:  true,
 		},
-		// #17 - GPT-4o Mini (545B tokens)
+
+		// === xAI ===
 		{
-			ID:         "openai/gpt-4o-mini",
-			Name:       "GPT-4o Mini",
+			ID:         "x-ai/grok-4.7",
+			Name:       "Grok 4.7",
 			Provider:   "openrouter",
-			ContextLen: 128000,
+			ContextLen: 500000,
+			InputCost:  2.00 / 1000000, // $2.00 per million tokens
+			OutputCost: 6.00 / 1000000, // $6.00 per million tokens
+			MaxTokens:  450000,
+			Available:  true,
+		},
+
+		// === Z.ai ===
+		{
+			ID:         "z-ai/glm-5.3",
+			Name:       "GLM 5.3",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
+			InputCost:  0.0699 / 1000000, // $0.0699 per million tokens
+			OutputCost: 1.40 / 1000000,   // $1.40 per million tokens
+			MaxTokens:  943718,
+			Available:  true,
+		},
+		{
+			ID:         "z-ai/glm-5.3-flash",
+			Name:       "GLM 5.3 Flash",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
 			InputCost:  0.15 / 1000000, // $0.15 per million tokens
-			OutputCost: 0.60 / 1000000, // $0.60 per million tokens
-			MaxTokens:  16384,
-			Available:  true,
-		},
-		// #18 - Kimi K2.5 (484B tokens) - NEW
-		{
-			ID:         "moonshotai/kimi-k2.5",
-			Name:       "Kimi K2.5",
-			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.30 / 1000000, // $0.30 per million tokens
-			OutputCost: 1.00 / 1000000, // $1.00 per million tokens
-			MaxTokens:  8192,
-			Available:  true,
-		},
-		// #19 - GPT-5.2 (467B tokens)
-		{
-			ID:         "openai/gpt-5.2",
-			Name:       "GPT-5.2",
-			Provider:   "openrouter",
-			ContextLen: 400000,
-			InputCost:  1.50 / 1000000,  // $1.50 per million tokens
-			OutputCost: 12.00 / 1000000, // $12.00 per million tokens
-			MaxTokens:  16384,
-			Available:  true,
-		},
-		// #20 - Claude Haiku 4.5 (457B tokens)
-		{
-			ID:         "anthropic/claude-haiku-4.5",
-			Name:       "Claude Haiku 4.5",
-			Provider:   "openrouter",
-			ContextLen: 200000,
-			InputCost:  0.80 / 1000000, // $0.80 per million tokens
-			OutputCost: 4.00 / 1000000, // $4.00 per million tokens
-			MaxTokens:  8192,
+			OutputCost: 0.50 / 1000000, // $0.50 per million tokens
+			MaxTokens:  943717,
 			Available:  true,
 		},
 
-		// === ADDITIONAL USEFUL MODELS ===
+		// === Moonshot ===
+		{
+			ID:         "moonshotai/kimi-k3.1-pro",
+			Name:       "Kimi K3.1 Pro",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
+			InputCost:  0.2403 / 1000000, // $0.2403 per million tokens
+			OutputCost: 8.4023 / 1000000, // $8.4023 per million tokens
+			MaxTokens:  943718,
+			Available:  true,
+		},
 
-		// GPT-5 Mini (used in ensemble)
+		// === Meta ===
 		{
-			ID:         "openai/gpt-5-mini",
-			Name:       "GPT-5 Mini",
+			ID:         "meta/muse-wonder",
+			Name:       "Muse Wonder",
 			Provider:   "openrouter",
-			ContextLen: 128000,
-			InputCost:  0.20 / 1000000, // $0.20 per million tokens
-			OutputCost: 0.80 / 1000000, // $0.80 per million tokens
-			MaxTokens:  16384,
+			ContextLen: 1048576,
+			InputCost:  4.00 / 1000000,  // $4.00 per million tokens
+			OutputCost: 20.00 / 1000000, // $20.00 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
-		// Llama 4 Maverick (multimodal, 1M context)
 		{
-			ID:         "meta-llama/llama-4-maverick",
-			Name:       "Llama 4 Maverick",
+			ID:         "meta/muse-spark-1.3",
+			Name:       "Muse Spark 1.3",
 			Provider:   "openrouter",
-			ContextLen: 1000000,
-			InputCost:  0.20 / 1000000, // $0.20 per million tokens
-			OutputCost: 0.60 / 1000000, // $0.60 per million tokens
-			MaxTokens:  8192,
+			ContextLen: 1048576,
+			InputCost:  1.25 / 1000000, // $1.25 per million tokens
+			OutputCost: 4.25 / 1000000, // $4.25 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
-		// Llama 4 Scout (10M context, efficient)
 		{
-			ID:         "meta-llama/llama-4-scout",
-			Name:       "Llama 4 Scout",
+			ID:         "meta/muse-ember",
+			Name:       "Muse Ember",
 			Provider:   "openrouter",
-			ContextLen: 10000000,
+			ContextLen: 1048576,
 			InputCost:  0.10 / 1000000, // $0.10 per million tokens
-			OutputCost: 0.30 / 1000000, // $0.30 per million tokens
-			MaxTokens:  8192,
+			OutputCost: 0.50 / 1000000, // $0.50 per million tokens
+			MaxTokens:  943718,
 			Available:  true,
 		},
-		// MiniMax M2.5 (successor to M2.1, 200K context)
+
+		// === MiniMax ===
 		{
-			ID:         "minimax/minimax-m2.5",
-			Name:       "MiniMax M2.5",
+			ID:         "minimax/minimax-m3",
+			Name:       "MiniMax M3",
 			Provider:   "openrouter",
-			ContextLen: 204800,
+			ContextLen: 1048576,
 			InputCost:  0.30 / 1000000, // $0.30 per million tokens
 			OutputCost: 1.20 / 1000000, // $1.20 per million tokens
+			MaxTokens:  512000,
+			Available:  true,
+		},
+		{
+			ID:         "minimax/minimax-m3.1-flash",
+			Name:       "MiniMax M3.1 Flash",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
+			InputCost:  0.075 / 1000000, // $0.075 per million tokens
+			OutputCost: 0.30 / 1000000,  // $0.30 per million tokens
+			MaxTokens:  524288,
+			Available:  true,
+		},
+
+		// === Xiaomi ===
+		{
+			ID:         "xiaomi/mimo-v2.6-pro",
+			Name:       "MiMo-V2.6-Pro",
+			Provider:   "openrouter",
+			ContextLen: 1048576,
+			InputCost:  0.435 / 1000000, // $0.435 per million tokens
+			OutputCost: 0.87 / 1000000,  // $0.87 per million tokens
 			MaxTokens:  131072,
 			Available:  true,
 		},
-		// GLM 5 (successor to GLM 4.7, 200K context)
 		{
-			ID:         "z-ai/glm-5",
-			Name:       "GLM 5",
+			ID:         "xiaomi/mimo-v2.6-flash",
+			Name:       "MiMo-V2.6-Flash",
 			Provider:   "openrouter",
-			ContextLen: 202752,
-			InputCost:  0.80 / 1000000, // $0.80 per million tokens
-			OutputCost: 2.56 / 1000000, // $2.56 per million tokens
+			ContextLen: 1048576,
+			InputCost:  0.14 / 1000000, // $0.14 per million tokens
+			OutputCost: 0.28 / 1000000, // $0.28 per million tokens
 			MaxTokens:  131072,
 			Available:  true,
 		},

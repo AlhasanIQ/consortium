@@ -182,7 +182,7 @@ func TestJobsTable_WithJobs(t *testing.T) {
 			map[string]interface{}{
 				"id":          "job-123",
 				"status":      "completed",
-				"model":       "openai/gpt-4o",
+				"model":       "openai/gpt-6.2-sol",
 				"DisplayCost": 0.0123,
 				"created_at":  "2024-01-01T00:00:00Z",
 			},
@@ -264,7 +264,7 @@ func TestJobTraceTable_WithSpans(t *testing.T) {
 						"kind":        "call",
 						"status":      "ok",
 						"duration_ms": 123.0,
-						"attributes":  map[string]interface{}{"model": "gpt-4o"},
+						"attributes":  map[string]interface{}{"model": "gpt-6.2-sol"},
 					},
 				},
 			},

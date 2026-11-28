@@ -38,11 +38,11 @@
       },
       "data": {
         "type": "agent",
-        "label": "DeepSeek V4 Flash",
+        "label": "DeepSeek V4.1 Flash",
         "config": {
-          "name": "DeepSeek V4 Flash",
+          "name": "DeepSeek V4.1 Flash",
           "provider": "openrouter",
-          "model": "deepseek/deepseek-v4-flash",
+          "model": "deepseek/deepseek-v4.1-flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -112,11 +112,11 @@
       },
       "data": {
         "type": "agent",
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "config": {
-          "name": "MiMo V2.5",
+          "name": "MiMo V2.6 Flash",
           "provider": "openrouter",
-          "model": "xiaomi/mimo-v2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -239,8 +239,8 @@
         "path": "nodes[agent-deepseek-flash].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -264,8 +264,8 @@
         "path": "nodes[agent-minimax].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -289,8 +289,8 @@
         "path": "nodes[agent-mimo].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -315,8 +315,8 @@
         "type": "model",
         "candidates": [
           "deepseek/deepseek-v4-pro",
-          "deepseek/deepseek-v4-flash",
-          "xiaomi/mimo-v2.5",
+          "deepseek/deepseek-v4.1-flash",
+          "xiaomi/mimo-v2.6-flash",
           "minimax/minimax-m3"
         ],
         "group": "aggregation_models"

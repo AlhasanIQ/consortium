@@ -8,7 +8,7 @@
       "type": "prompt",
       "prompt": "You are an expert. Solve: {{user_prompt}}",
       "system_prompt": "You are an expert. Solve: {{user_prompt}}",
-      "model": "openai/gpt-4o-mini",
+      "model": "openai/gpt-6-luna",
       "temperature": 0.2,
       "max_tokens": -1,
       "timeout_seconds": 180,

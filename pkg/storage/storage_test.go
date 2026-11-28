@@ -218,7 +218,7 @@ func createJobWithStatus(t *testing.T, s *Storage, id, status string) {
 	job := &Job{
 		ID:          id,
 		Description: "test",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      status,
 	}
 	if err := s.CreateExecution(job); err != nil {
@@ -277,7 +277,7 @@ func TestCreateAndGetJob(t *testing.T) {
 	job := &Job{
 		ID:          "test-123",
 		Description: "What is AI?",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      "pending",
 	}
 	if err := store.CreateExecution(job); err != nil {
@@ -377,7 +377,7 @@ func TestUpdateJob(t *testing.T) {
 	job := &Job{
 		ID:          "update-test",
 		Description: "Test query",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      "pending",
 	}
 	store.CreateExecution(job)
@@ -417,7 +417,7 @@ func TestListJobs(t *testing.T) {
 		job := &Job{
 			ID:          fmt.Sprintf("job-%d", i),
 			Description: fmt.Sprintf("Query %d", i),
-			Model:       "gpt-4",
+			Model:       "gpt-6.2-sol",
 			Status:      "completed",
 		}
 		if err := store.CreateExecution(job); err != nil {
@@ -449,7 +449,7 @@ func TestListJobsByStatus(t *testing.T) {
 		job := &Job{
 			ID:          fmt.Sprintf("job-%d", i),
 			Description: "Test",
-			Model:       "gpt-4",
+			Model:       "gpt-6.2-sol",
 			Status:      status,
 		}
 		store.CreateExecution(job)
@@ -589,7 +589,7 @@ func TestWorkflowFields(t *testing.T) {
 	job := &Job{
 		ID:          "wf-123",
 		Description: "Workflow query",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      "pending",
 		WorkflowID:  "my-workflow",
 	}
@@ -616,7 +616,7 @@ func TestNodeExecutions(t *testing.T) {
 		NodeOrder:    0,
 		Status:       "completed",
 		Prompt:       "Research topic",
-		Model:        "gpt-4",
+		Model:        "gpt-6.2-sol",
 		Output:       "Research results",
 		TokensInput:  10,
 		TokensOutput: 20,
@@ -632,7 +632,7 @@ func TestNodeExecutions(t *testing.T) {
 		NodeOrder:    1,
 		Status:       "completed",
 		Prompt:       "Summarize research",
-		Model:        "gpt-4",
+		Model:        "gpt-6.2-sol",
 		Output:       "Summary",
 		TokensInput:  15,
 		TokensOutput: 25,
@@ -668,7 +668,7 @@ func TestArchiveAndUnarchiveJob(t *testing.T) {
 	job := &Job{
 		ID:          "archive-test",
 		Description: "Test",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      "completed",
 	}
 	store.CreateExecution(job)
@@ -754,7 +754,7 @@ func TestConcurrentAccess(t *testing.T) {
 			job := &Job{
 				ID:          fmt.Sprintf("concurrent-%d", id),
 				Description: "Test",
-				Model:       "gpt-4",
+				Model:       "gpt-6.2-sol",
 				Status:      "pending",
 			}
 			if err := store.CreateExecution(job); err != nil {

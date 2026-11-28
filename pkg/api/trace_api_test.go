@@ -52,7 +52,7 @@ func TestTraceAPIIntegration(t *testing.T) {
 			Status:     trace.StatusOK,
 			StartedAt:  now,
 			DurationMs: 100.0,
-			Attributes: map[string]any{"model": "gpt-4"},
+			Attributes: map[string]any{"model": "gpt-6.2-sol"},
 		},
 		{
 			JobID:        "trace-api-job",
@@ -136,8 +136,8 @@ func TestTraceAPIIntegration(t *testing.T) {
 	// Verify a span's attributes survive the full round-trip through the API.
 	span0 := group0Spans[0].(map[string]interface{})
 	attrs0 := span0["attributes"].(map[string]interface{})
-	if attrs0["model"] != "gpt-4" {
-		t.Errorf("Expected span attribute model='gpt-4', got %v", attrs0["model"])
+	if attrs0["model"] != "gpt-6.2-sol" {
+		t.Errorf("Expected span attribute model='gpt-6.2-sol', got %v", attrs0["model"])
 	}
 
 	// Verify the error span's status comes through.

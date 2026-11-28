@@ -19,12 +19,12 @@ func TestProviderError_Error(t *testing.T) {
 				StatusCode: 429,
 				Message:    "rate limited",
 				Provider:   "openrouter",
-				Model:      "gpt-4",
+				Model:      "gpt-6.2-sol",
 			},
 			check: func(s string) bool {
 				return contains(s, "rate limited") &&
 					contains(s, "openrouter") &&
-					contains(s, "gpt-4") &&
+					contains(s, "gpt-6.2-sol") &&
 					contains(s, "429")
 			},
 		},

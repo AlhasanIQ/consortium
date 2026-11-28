@@ -101,7 +101,7 @@ func benchmarksGetCmd() *app.Command {
 func benchmarksAnalysisCmd() *app.Command {
 	return &app.Command{
 		Name:      "analysis",
-		Desc:      "Get wrong-answer analysis for a benchmark run.\n\nAGENTS column format: model:answer:mark — mark is Y (correct), N (wrong), X (parse failure).\nExample: mimo-v2-flash:A:Y grok-4.1-fast:F:N means mimo answered A (correct), grok answered F (wrong).\n\nAlso includes model/node performance sections for agent models and aggregation nodes\n(cost, retries, latency, accuracy) over all items with child workflow data.",
+		Desc:      "Get wrong-answer analysis for a benchmark run.\n\nAGENTS column format: model:answer:mark — mark is Y (correct), N (wrong), X (parse failure).\nExample: mimo-v2.6-flash:A:Y grok-4.7:F:N means mimo answered A (correct), grok answered F (wrong).\n\nAlso includes model/node performance sections for agent models and aggregation nodes\n(cost, retries, latency, accuracy) over all items with child workflow data.",
 		UsageLine: "conctl benchmarks analysis --id <run-id> [--category <cat>] [--top N]",
 		Flags: func() *flag.FlagSet {
 			fs := flag.NewFlagSet("benchmarks analysis", flag.ContinueOnError)

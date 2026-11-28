@@ -78,7 +78,7 @@
           ],
           "name": "Benchmark Contract",
           "provider": "openrouter",
-          "model": "deepseek/deepseek-v4-flash",
+          "model": "deepseek/deepseek-v4.1-flash",
           "openRouterReasoning": {
             "effort": "none"
           },
@@ -173,8 +173,8 @@
         "path": "nodes[agent-contract].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"

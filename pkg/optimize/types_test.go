@@ -68,7 +68,7 @@ func TestParamDeclaration_Validate(t *testing.T) {
 		},
 		{
 			name:  "valid model param",
-			param: ParamDeclaration{Path: "nodes[a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-4", "claude-3"}},
+			param: ParamDeclaration{Path: "nodes[a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"}},
 		},
 		{
 			name:  "valid float param",
@@ -264,7 +264,7 @@ func TestOptimizeSpec_Validate(t *testing.T) {
 	validSpec := func() *OptimizeSpec {
 		return &OptimizeSpec{
 			Params: []ParamDeclaration{
-				{Path: "nodes[a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-4", "claude-3"}},
+				{Path: "nodes[a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"}},
 			},
 			Objectives: []Objective{{Metric: "accuracy", Direction: "maximize", Weight: 1}},
 			StopPolicy: StopPolicy{MaxGenerations: 10, BudgetUSD: 5},

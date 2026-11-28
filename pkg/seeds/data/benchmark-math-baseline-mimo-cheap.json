@@ -38,11 +38,11 @@
       },
       "data": {
         "type": "agent",
-        "label": "MiMo V2.5",
+        "label": "MiMo V2.6 Flash",
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5",
-          "name": "MiMo V2.5",
+          "model": "xiaomi/mimo-v2.6-flash",
+          "name": "MiMo V2.6 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -134,8 +134,8 @@
         "path": "nodes[agent-solver].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"

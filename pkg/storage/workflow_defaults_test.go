@@ -123,8 +123,8 @@ func TestApplyLegacyWorkflowDefaults_AggregationModelDefaults(t *testing.T) {
 			config := node["data"].(map[string]interface{})["config"].(map[string]interface{})
 			aggConfig := config["aggregationConfig"].(map[string]interface{})
 
-			if aggConfig[tt.field] != "deepseek/deepseek-v4-flash" {
-				t.Errorf("expected %s deepseek/deepseek-v4-flash, got %v", tt.field, aggConfig[tt.field])
+			if aggConfig[tt.field] != "deepseek/deepseek-v4.1-flash" {
+				t.Errorf("expected %s deepseek/deepseek-v4.1-flash, got %v", tt.field, aggConfig[tt.field])
 			}
 		})
 	}

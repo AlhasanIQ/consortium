@@ -17,7 +17,7 @@ func materializeTestWorkflowJSON(t *testing.T) json.RawMessage {
 				"id": "agent-a",
 				"data": map[string]interface{}{
 					"config": map[string]interface{}{
-						"model":       "gpt-4",
+						"model":       "gpt-6.2-sol",
 						"temperature": 0.7,
 						"prompt":      "Answer the question.",
 						"mode":        "fast",
@@ -36,7 +36,7 @@ func materializeTestWorkflowJSON(t *testing.T) json.RawMessage {
 func testSpec() *OptimizeSpec {
 	return &OptimizeSpec{
 		Params: []ParamDeclaration{
-			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-4", "claude-3"}},
+			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"}},
 			{Path: "nodes[agent-a].data.config.temperature", Type: ParamTypeFloat, Range: &ParamRange{Min: 0, Max: 1, Step: 0.1}},
 		},
 		Objectives: []Objective{{Metric: "accuracy", Direction: "maximize", Weight: 1}},
@@ -49,7 +49,7 @@ func TestMaterializeWorkflow_AppliesValues(t *testing.T) {
 	spec := testSpec()
 
 	values := map[string]string{
-		"nodes[agent-a].data.config.model":       `"claude-3"`,
+		"nodes[agent-a].data.config.model":       `"claude-sonnet-5.5"`,
 		"nodes[agent-a].data.config.temperature": `0.3`,
 	}
 
@@ -67,8 +67,8 @@ func TestMaterializeWorkflow_AppliesValues(t *testing.T) {
 	node := nodes[0].(map[string]interface{})
 	config := node["data"].(map[string]interface{})["config"].(map[string]interface{})
 
-	if got := config["model"].(string); got != "claude-3" {
-		t.Errorf("model = %q, want %q", got, "claude-3")
+	if got := config["model"].(string); got != "claude-sonnet-5.5" {
+		t.Errorf("model = %q, want %q", got, "claude-sonnet-5.5")
 	}
 	if got := config["temperature"].(float64); got != 0.3 {
 		t.Errorf("temperature = %v, want %v", got, 0.3)
@@ -161,7 +161,7 @@ func TestMaterializeWorkflow_LockedPathViolation(t *testing.T) {
 	base := materializeTestWorkflowJSON(t)
 	spec := &OptimizeSpec{
 		Params: []ParamDeclaration{
-			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-4", "claude-3"}},
+			{Path: "nodes[agent-a].data.config.model", Type: ParamTypeModel, Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"}},
 		},
 		Locked:     []string{"nodes[agent-a].data.config.prompt"},
 		Objectives: []Objective{{Metric: "accuracy", Direction: "maximize", Weight: 1}},
@@ -174,7 +174,7 @@ func TestMaterializeWorkflow_LockedPathViolation(t *testing.T) {
 	// To actually test the lock, we need a spec where the locked value is also in the
 	// values map but via a different mechanism. Instead, test that it succeeds when lock is respected.
 	values := map[string]string{
-		"nodes[agent-a].data.config.model": `"claude-3"`,
+		"nodes[agent-a].data.config.model": `"claude-sonnet-5.5"`,
 	}
 
 	result, err := MaterializeWorkflow(base, values, spec)
@@ -206,7 +206,7 @@ func TestMaterializeWorkflow_EmptyValues(t *testing.T) {
 	nodes := wf["nodes"].([]interface{})
 	node := nodes[0].(map[string]interface{})
 	config := node["data"].(map[string]interface{})["config"].(map[string]interface{})
-	if got := config["model"].(string); got != "gpt-4" {
+	if got := config["model"].(string); got != "gpt-6.2-sol" {
 		t.Errorf("model should be unchanged, got %q", got)
 	}
 }
@@ -220,7 +220,7 @@ func TestMaterializeWorkflow_DoesNotMutateInput(t *testing.T) {
 	copy(originalBase, base)
 
 	values := map[string]string{
-		"nodes[agent-a].data.config.model": `"claude-3"`,
+		"nodes[agent-a].data.config.model": `"claude-sonnet-5.5"`,
 	}
 
 	_, err := MaterializeWorkflow(base, values, spec)
@@ -349,7 +349,7 @@ func TestValidateParamValue_TopologyType(t *testing.T) {
 func TestGetWorkflowPathValue(t *testing.T) {
 	wf := json.RawMessage(`{
 		"nodes": [
-			{"id": "n1", "data": {"config": {"model": "gpt-4", "temperature": 0.7}}}
+			{"id": "n1", "data": {"config": {"model": "gpt-6.2-sol", "temperature": 0.7}}}
 		]
 	}`)
 
@@ -360,8 +360,8 @@ func TestGetWorkflowPathValue(t *testing.T) {
 	if !found {
 		t.Fatal("expected to find path")
 	}
-	if val != "gpt-4" {
-		t.Errorf("value = %v, want %q", val, "gpt-4")
+	if val != "gpt-6.2-sol" {
+		t.Errorf("value = %v, want %q", val, "gpt-6.2-sol")
 	}
 
 	_, found, err = GetWorkflowPathValue(wf, "nodes[n1].data.config.missing")

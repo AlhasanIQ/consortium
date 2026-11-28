@@ -81,7 +81,7 @@ func TestNormalizeWorkflowFileIDsNodeIDGeneration(t *testing.T) {
 				"nodes": []interface{}{
 					map[string]interface{}{
 						"type":  "prompt",
-						"model": "gpt-4",
+						"model": "gpt-6.2-sol",
 					},
 					map[string]interface{}{
 						"id":   "existing-node",
@@ -302,7 +302,7 @@ func TestNormalizeWorkflowFileIDsComplexWorkflow(t *testing.T) {
 		"nodes": []interface{}{
 			map[string]interface{}{
 				"type":  "prompt",
-				"model": "gpt-4",
+				"model": "gpt-6.2-sol",
 			},
 			map[string]interface{}{
 				"id":   "existing-node",
@@ -412,7 +412,7 @@ func TestNormalizeWorkflowFileIDsPreservesOtherFields(t *testing.T) {
 			map[string]interface{}{
 				"id":       "node1",
 				"type":     "prompt",
-				"model":    "gpt-4",
+				"model":    "gpt-6.2-sol",
 				"prompt":   "test prompt",
 				"metadata": map[string]interface{}{"custom": "value"},
 			},
@@ -440,7 +440,7 @@ func TestNormalizeWorkflowFileIDsPreservesOtherFields(t *testing.T) {
 
 	nodes, _ := input["nodes"].([]interface{})
 	node, _ := nodes[0].(map[string]interface{})
-	if node["model"] != "gpt-4" {
+	if node["model"] != "gpt-6.2-sol" {
 		t.Errorf("node model not preserved")
 	}
 

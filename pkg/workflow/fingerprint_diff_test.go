@@ -42,11 +42,11 @@ func TestDiffWorkflows_ExplicitVsUnsetDiffer(t *testing.T) {
 
 func TestDiffWorkflows_ModelChange(t *testing.T) {
 	wfA := makeTestWorkflow([]*Node{
-		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-4o"},
+		{ID: "s1", Type: NodeTypePrompt, Model: "openai/gpt-6.2-sol"},
 	}, nil, nil)
 
 	wfB := makeTestWorkflow([]*Node{
-		{ID: "s1", Type: NodeTypePrompt, Model: "anthropic/claude-3.5-sonnet"},
+		{ID: "s1", Type: NodeTypePrompt, Model: "anthropic/claude-sonnet-5.5"},
 	}, nil, nil)
 
 	diff := DiffWorkflows(wfA, wfB)
@@ -62,11 +62,11 @@ func TestDiffWorkflows_ModelChange(t *testing.T) {
 	if found.Category != "model" {
 		t.Errorf("expected category 'model', got %q", found.Category)
 	}
-	if found.Left != "openai/gpt-4o" {
-		t.Errorf("expected left 'openai/gpt-4o', got %v", found.Left)
+	if found.Left != "openai/gpt-6.2-sol" {
+		t.Errorf("expected left 'openai/gpt-6.2-sol', got %v", found.Left)
 	}
-	if found.Right != "anthropic/claude-3.5-sonnet" {
-		t.Errorf("expected right 'anthropic/claude-3.5-sonnet', got %v", found.Right)
+	if found.Right != "anthropic/claude-sonnet-5.5" {
+		t.Errorf("expected right 'anthropic/claude-sonnet-5.5', got %v", found.Right)
 	}
 }
 

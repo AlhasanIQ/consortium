@@ -888,8 +888,8 @@ func TestFailureEnrichmentSimulationBuildsDrillAwarePrompt(t *testing.T) {
 					"parent_job_id":    "job-parent-17",
 					"child_job_id":     "job-child-17",
 					"agent_answers": []map[string]interface{}{
-						{"node_id": "agent-1", "model": "mimo-v2", "answer": "A", "parse_ok": true, "correct": true},
-						{"node_id": "agent-2", "model": "grok-fast", "answer": "B", "parse_ok": true, "correct": false},
+						{"node_id": "agent-1", "model": "mimo-v2.6-flash", "answer": "A", "parse_ok": true, "correct": true},
+						{"node_id": "agent-2", "model": "grok-4.7", "answer": "B", "parse_ok": true, "correct": false},
 					},
 				},
 			},

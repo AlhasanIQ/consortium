@@ -241,7 +241,7 @@ func TestExistingEventTypesUnaffected(t *testing.T) {
 	// Emit a classic node_start event with only core node fields.
 	payload := map[string]interface{}{
 		"node_id": "node-1",
-		"model":   "gpt-4",
+		"model":   "gpt-6.2-sol",
 		"prompt":  "Hello world",
 	}
 
@@ -302,8 +302,8 @@ func TestExistingEventTypesUnaffected(t *testing.T) {
 	}
 
 	// Verify payload is preserved.
-	if v, ok := got.Payload["model"].(string); !ok || v != "gpt-4" {
-		t.Errorf("read-back Payload[model]: got %v, want %q", got.Payload["model"], "gpt-4")
+	if v, ok := got.Payload["model"].(string); !ok || v != "gpt-6.2-sol" {
+		t.Errorf("read-back Payload[model]: got %v, want %q", got.Payload["model"], "gpt-6.2-sol")
 	}
 	if v, ok := got.Payload["prompt"].(string); !ok || v != "Hello world" {
 		t.Errorf("read-back Payload[prompt]: got %v, want %q", got.Payload["prompt"], "Hello world")

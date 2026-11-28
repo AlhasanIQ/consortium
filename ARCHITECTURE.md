@@ -208,7 +208,7 @@ Each agent scores every other agent's response. Most robust for ensemble evaluat
 
 ```go
 config: {
-    "judge_model": "deepseek/deepseek-v4-flash",
+    "judge_model": "deepseek/deepseek-v4.1-flash",
     "normalization": "none",               // Raw scores (default)
     "max_parallel": 6,                     // Concurrent evaluations
     "rubric_mode": "dynamic",             // Optional: LLM-generated task-specific rubric

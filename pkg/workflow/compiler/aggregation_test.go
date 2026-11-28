@@ -38,7 +38,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 				"extraction_strategy":     "regex",
 				"extraction_pattern":      `Answer:\s*([A-D])`,
 				"tie_breaker_method":      "synthesis",
-				"tie_breaker_model":       "openai/gpt-5-mini",
+				"tie_breaker_model":       "openai/gpt-6-luna",
 				"tie_breaker_temperature": float64(0),
 				"system_prompt":           "Synthesize the tied answers.",
 				"prompt":                  "{{responses}}",
@@ -57,7 +57,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 			method:     workflow.AggMethodSynthesis,
 			workflowID: "aggregation-synthesis",
 			config: map[string]interface{}{
-				"model":         "openai/gpt-5-mini",
+				"model":         "openai/gpt-6-luna",
 				"system_prompt": "Synthesize.",
 				"prompt":        "{{responses}}",
 				"temperature":   float64(0),
@@ -74,7 +74,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 			method:     workflow.AggMethodJudge,
 			workflowID: "aggregation-judge",
 			config: map[string]interface{}{
-				"judge_model":       "openai/gpt-5-mini",
+				"judge_model":       "openai/gpt-6-luna",
 				"system_prompt":     "Judge.",
 				"prompt":            "{{responses}}",
 				"temperature":       float64(0),
@@ -96,7 +96,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 			method:     workflow.AggMethodDebateDecide,
 			workflowID: "aggregation-debate-decide",
 			config: map[string]interface{}{
-				"judge_model":         "openai/gpt-5-mini",
+				"judge_model":         "openai/gpt-6-luna",
 				"system_prompt":       "Judge camps.",
 				"prompt":              "{{camps}}",
 				"extraction_strategy": "regex",
@@ -122,7 +122,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 			method:     workflow.AggMethodScoring,
 			workflowID: "aggregation-scoring",
 			config: map[string]interface{}{
-				"scoring_model": "openai/gpt-5-mini",
+				"scoring_model": "openai/gpt-6-luna",
 				"system_prompt": "Score.",
 				"prompt":        "{{candidate}}",
 				"temperature":   float64(0),
@@ -195,7 +195,7 @@ func TestCompileAggregationReferencesExpandMethodDAGs(t *testing.T) {
 
 func TestCompileAggregationReferenceAbsorbsPresentationResult(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodSynthesis, "aggregation-synthesis", map[string]interface{}{
-		"model":         "openai/gpt-5-mini",
+		"model":         "openai/gpt-6-luna",
 		"system_prompt": "Synthesize.",
 		"prompt":        "{{responses}}",
 		"temperature":   float64(0),
@@ -226,7 +226,7 @@ func TestCompileAggregationReferenceAbsorbsPresentationResult(t *testing.T) {
 
 func TestCompileAggregationReferencePreservesExecutionPolicy(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodJudge, "aggregation-judge", map[string]interface{}{
-		"judge_model":       "openai/gpt-5-mini",
+		"judge_model":       "openai/gpt-6-luna",
 		"system_prompt":     "Judge.",
 		"prompt":            "{{responses}}",
 		"temperature":       float64(0),
@@ -330,7 +330,7 @@ func TestCompileAggregationReferenceRejectsUnknownMethod(t *testing.T) {
 
 func TestCompileAggregationReferenceRejectsKnownSourceMethodMismatch(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodJudge, "aggregation-scoring", map[string]interface{}{
-		"judge_model":       "openai/gpt-5-mini",
+		"judge_model":       "openai/gpt-6-luna",
 		"system_prompt":     "Judge.",
 		"prompt":            "{{responses}}",
 		"temperature":       float64(0),
@@ -353,7 +353,7 @@ func TestCompileAggregationReferenceRejectsKnownSourceMethodMismatch(t *testing.
 
 func TestCompileAggregationReferenceRejectsConflictingMethodMetadata(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodJudge, "custom-aggregation", map[string]interface{}{
-		"judge_model":       "openai/gpt-5-mini",
+		"judge_model":       "openai/gpt-6-luna",
 		"system_prompt":     "Judge.",
 		"prompt":            "{{responses}}",
 		"temperature":       float64(0),
@@ -389,7 +389,7 @@ func TestCompileAggregationReferenceValidatesSourceAggregationConfig(t *testing.
 			method:     workflow.AggMethodScoring,
 			workflowID: "aggregation-scoring",
 			config: map[string]interface{}{
-				"scoring_model": "openai/gpt-5-mini",
+				"scoring_model": "openai/gpt-6-luna",
 				"system_prompt": "Score.",
 				"prompt":        "Score {{candidate}} only.",
 				"temperature":   float64(0),
@@ -428,7 +428,7 @@ func TestCompileAggregationReferenceValidatesSourceAggregationConfig(t *testing.
 
 func TestCompileDynamicRubricDoesNotDependOnCandidateOutputs(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodScoring, "aggregation-scoring", map[string]interface{}{
-		"scoring_model": "openai/gpt-5-mini",
+		"scoring_model": "openai/gpt-6-luna",
 		"system_prompt": "Score.",
 		"prompt":        "Score {{candidate}}\n{{rubric}}",
 		"temperature":   float64(0),
@@ -487,7 +487,7 @@ func TestCompileAggregationCandidateRootsOnlyDependOnTheirCandidate(t *testing.T
 
 func TestCompileAggregationAllInputRootsStillDependOnAllCandidates(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodSynthesis, "aggregation-synthesis", map[string]interface{}{
-		"model":         "openai/gpt-5-mini",
+		"model":         "openai/gpt-6-luna",
 		"system_prompt": "Synthesize.",
 		"prompt":        "{{responses}}",
 		"temperature":   float64(0),
@@ -535,7 +535,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 				"extraction_strategy":     "regex",
 				"extraction_pattern":      `Answer:\s*([A-D])`,
 				"tie_breaker_method":      "synthesis",
-				"tie_breaker_model":       "openai/gpt-5-mini",
+				"tie_breaker_model":       "openai/gpt-6-luna",
 				"tie_breaker_temperature": float64(0),
 				"system_prompt":           "Synthesize tied answers.",
 				"prompt":                  "{{responses}}",
@@ -557,7 +557,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 			method:     workflow.AggMethodSynthesis,
 			workflowID: "aggregation-synthesis",
 			config: map[string]interface{}{
-				"model":         "openai/gpt-5-mini",
+				"model":         "openai/gpt-6-luna",
 				"system_prompt": "Synthesize.",
 				"prompt":        "{{responses}}",
 				"temperature":   float64(0),
@@ -575,7 +575,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 			method:     workflow.AggMethodJudge,
 			workflowID: "aggregation-judge",
 			config: map[string]interface{}{
-				"judge_model":       "openai/gpt-5-mini",
+				"judge_model":       "openai/gpt-6-luna",
 				"system_prompt":     "Judge.",
 				"prompt":            "{{responses}}",
 				"temperature":       float64(0),
@@ -603,7 +603,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 			method:     workflow.AggMethodDebateDecide,
 			workflowID: "aggregation-debate-decide",
 			config: map[string]interface{}{
-				"judge_model":         "openai/gpt-5-mini",
+				"judge_model":         "openai/gpt-6-luna",
 				"system_prompt":       "Judge camps.",
 				"prompt":              "{{camps}}",
 				"extraction_strategy": "regex",
@@ -637,7 +637,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 			method:     workflow.AggMethodScoring,
 			workflowID: "aggregation-scoring",
 			config: map[string]interface{}{
-				"scoring_model": "openai/gpt-5-mini",
+				"scoring_model": "openai/gpt-6-luna",
 				"system_prompt": "Score.",
 				"prompt":        "{{candidate}}",
 				"temperature":   float64(0),
@@ -713,7 +713,7 @@ func TestCompileAggregationEdgeSetsMatchSupportedTopologies(t *testing.T) {
 
 func TestCompileDebateDecideEdgesMatchRuntimeDataDependencies(t *testing.T) {
 	parent := testAggregationParent(workflow.AggMethodDebateDecide, "aggregation-debate-decide", map[string]interface{}{
-		"judge_model":         "openai/gpt-5-mini",
+		"judge_model":         "openai/gpt-6-luna",
 		"system_prompt":       "Judge camps.",
 		"prompt":              "{{camps}}",
 		"extraction_strategy": "regex",
@@ -760,7 +760,7 @@ func TestCompiledAggregationTemplateReferencesHaveSchedulingPaths(t *testing.T) 
 				"extraction_strategy":     "regex",
 				"extraction_pattern":      `Answer:\s*([A-D])`,
 				"tie_breaker_method":      "synthesis",
-				"tie_breaker_model":       "openai/gpt-5-mini",
+				"tie_breaker_model":       "openai/gpt-6-luna",
 				"tie_breaker_temperature": float64(0),
 				"system_prompt":           "Synthesize tied answers.",
 				"prompt":                  "{{responses}}",
@@ -772,7 +772,7 @@ func TestCompiledAggregationTemplateReferencesHaveSchedulingPaths(t *testing.T) 
 			method:     workflow.AggMethodJudge,
 			workflowID: "aggregation-judge",
 			config: map[string]interface{}{
-				"judge_model":       "openai/gpt-5-mini",
+				"judge_model":       "openai/gpt-6-luna",
 				"system_prompt":     "Judge.",
 				"prompt":            "{{responses}}",
 				"temperature":       float64(0),
@@ -785,7 +785,7 @@ func TestCompiledAggregationTemplateReferencesHaveSchedulingPaths(t *testing.T) 
 			method:     workflow.AggMethodDebateDecide,
 			workflowID: "aggregation-debate-decide",
 			config: map[string]interface{}{
-				"judge_model":         "openai/gpt-5-mini",
+				"judge_model":         "openai/gpt-6-luna",
 				"system_prompt":       "Judge camps.",
 				"prompt":              "{{camps}}",
 				"extraction_strategy": "regex",
@@ -800,7 +800,7 @@ func TestCompiledAggregationTemplateReferencesHaveSchedulingPaths(t *testing.T) 
 			method:     workflow.AggMethodScoring,
 			workflowID: "aggregation-scoring",
 			config: map[string]interface{}{
-				"scoring_model": "openai/gpt-5-mini",
+				"scoring_model": "openai/gpt-6-luna",
 				"system_prompt": "Score.",
 				"prompt":        "{{candidate}}\n{{rubric}}",
 				"temperature":   float64(0),
@@ -820,7 +820,7 @@ func TestCompiledAggregationTemplateReferencesHaveSchedulingPaths(t *testing.T) 
 				"normalization":      "none",
 				"max_parallel":       float64(6),
 				"rubric_mode":        "dynamic",
-				"rubric_model":       "openai/gpt-5-mini",
+				"rubric_model":       "openai/gpt-6-luna",
 				"rubric": []interface{}{
 					map[string]interface{}{"name": "correctness", "weight": float64(1), "description": "Correctness"},
 				},
@@ -855,7 +855,7 @@ func TestCompileScoringAndPeerMatrixResponsesTemplateAddsFormattedCandidates(t *
 			method:     workflow.AggMethodScoring,
 			workflowID: "aggregation-scoring",
 			config: map[string]interface{}{
-				"scoring_model": "openai/gpt-5-mini",
+				"scoring_model": "openai/gpt-6-luna",
 				"system_prompt": "Score.",
 				"prompt":        "All responses:\n{{responses}}\nCandidate:\n{{candidate}}\n{{rubric}}",
 				"temperature":   float64(0),
@@ -942,7 +942,7 @@ func TestCompileAggregationUsesRawAnswerExtractionWithoutParseFanout(t *testing.
 
 func TestCompileNestedAggregationReferenceRewritesGroupMetadata(t *testing.T) {
 	l1 := testAggregationParent(workflow.AggMethodJudge, "aggregation-judge", map[string]interface{}{
-		"judge_model":       "openai/gpt-5-mini",
+		"judge_model":       "openai/gpt-6-luna",
 		"system_prompt":     "Judge.",
 		"prompt":            "{{responses}}",
 		"temperature":       float64(0),
@@ -1012,7 +1012,7 @@ func TestCompileLegacyResultAggregationWithoutReferenceIsPreserved(t *testing.T)
 				OutputName:        "answer",
 				AggregationMethod: workflow.AggMethodJudge,
 				AggregationConfig: map[string]interface{}{
-					"judge_model":       "openai/gpt-5-mini",
+					"judge_model":       "openai/gpt-6-luna",
 					"system_prompt":     "Judge.",
 					"prompt":            "{{responses}}",
 					"temperature":       float64(0),

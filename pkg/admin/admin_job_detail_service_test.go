@@ -630,7 +630,7 @@ func TestExtractWorkflowContext(t *testing.T) {
 	})
 
 	t.Run("extracts nested context key", func(t *testing.T) {
-		raw := `{"context":{"user_prompt":"hello world","model":"gpt-4"}}`
+		raw := `{"context":{"user_prompt":"hello world","model":"gpt-6.2-sol"}}`
 		got := extractWorkflowContext(raw)
 		if got == nil {
 			t.Fatal("expected non-nil context")
@@ -794,7 +794,7 @@ func TestExtractFromSnapshot(t *testing.T) {
 	})
 
 	t.Run("extracts system_prompt for node", func(t *testing.T) {
-		snap := `{"nodes":[{"id":"node1","system_prompt":"You are helpful.","model":"gpt-4"}]}`
+		snap := `{"nodes":[{"id":"node1","system_prompt":"You are helpful.","model":"gpt-6.2-sol"}]}`
 		got := extractFromSnapshot(snap)
 		if got.SystemPrompts["node1"] != "You are helpful." {
 			t.Errorf("expected system_prompt, got %q", got.SystemPrompts["node1"])
@@ -802,7 +802,7 @@ func TestExtractFromSnapshot(t *testing.T) {
 	})
 
 	t.Run("excludes id, prompt, system_prompt from config", func(t *testing.T) {
-		snap := `{"nodes":[{"id":"n1","prompt":"do something","system_prompt":"sys","model":"gpt-4","temperature":0.7}]}`
+		snap := `{"nodes":[{"id":"n1","prompt":"do something","system_prompt":"sys","model":"gpt-6.2-sol","temperature":0.7}]}`
 		got := extractFromSnapshot(snap)
 		cfg := got.Configs["n1"]
 		if cfg == "" {
@@ -823,7 +823,7 @@ func TestExtractFromSnapshot(t *testing.T) {
 	})
 
 	t.Run("node without id is skipped", func(t *testing.T) {
-		snap := `{"nodes":[{"model":"gpt-4"}]}`
+		snap := `{"nodes":[{"model":"gpt-6.2-sol"}]}`
 		got := extractFromSnapshot(snap)
 		if len(got.Configs) != 0 {
 			t.Errorf("expected no configs for node without id")
@@ -857,9 +857,9 @@ func containsSubstring(s, sub string) bool {
 
 func TestResolveNodeConfig(t *testing.T) {
 	t.Run("returns snapshot config when present", func(t *testing.T) {
-		configs := map[string]string{"node1": `{"model":"gpt-4"}`}
+		configs := map[string]string{"node1": `{"model":"gpt-6.2-sol"}`}
 		got := resolveNodeConfig("node1", `{"runtime":"metadata"}`, configs)
-		if got != `{"model":"gpt-4"}` {
+		if got != `{"model":"gpt-6.2-sol"}` {
 			t.Errorf("expected snapshot config, got %q", got)
 		}
 	})

@@ -755,7 +755,7 @@ func (w *Worker) submitWorkflow(ctx context.Context, prompt, idempotencyKey stri
 			{
 				"id":              "node1",
 				"type":            "prompt",
-				"model":           "google/gemini-2.5-flash-lite",
+				"model":           "google/gemini-3.5-flash-lite",
 				"prompt":          prompt,
 				"temperature":     0.0,
 				"max_tokens":      128,
@@ -1019,14 +1019,14 @@ func (w *Worker) openAIModel() string {
 	if strings.TrimSpace(w.config.OpenAIModel) != "" {
 		return strings.TrimSpace(w.config.OpenAIModel)
 	}
-	return "gpt-4o-mini"
+	return "gpt-6-luna"
 }
 
 func (c *Config) openAIModelForPrint() string {
 	if strings.TrimSpace(c.OpenAIModel) != "" {
 		return strings.TrimSpace(c.OpenAIModel)
 	}
-	return "gpt-4o-mini"
+	return "gpt-6-luna"
 }
 
 func firstNonEmpty(values ...string) string {
@@ -1047,7 +1047,7 @@ func main() {
 	duration := flag.Duration("duration", 30*time.Second, "Duration of the test")
 	scenario := flag.String("scenario", "mixed", "Test scenario: submit_stream, submit_cancel, reconnect, durability, mixed, openai")
 	openAIAPIKey := flag.String("openai-api-key", firstNonEmpty(os.Getenv("CONSORTIUM_OPENAI_API_KEY"), os.Getenv("OPENAI_API_KEY")), "OpenAI-compatible API key for scenario=openai")
-	openAIModel := flag.String("openai-model", firstNonEmpty(os.Getenv("CONSORTIUM_OPENAI_MODEL"), "gpt-4o-mini"), "OpenAI-compatible model for scenario=openai")
+	openAIModel := flag.String("openai-model", firstNonEmpty(os.Getenv("CONSORTIUM_OPENAI_MODEL"), "gpt-6-luna"), "OpenAI-compatible model for scenario=openai")
 	verbose := flag.Bool("verbose", false, "Verbose output")
 	flag.Parse()
 

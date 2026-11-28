@@ -165,10 +165,10 @@ func TestMergeAggregationConfig(t *testing.T) {
 	})
 
 	t.Run("base only", func(t *testing.T) {
-		base := map[string]interface{}{"model": "gpt-4o"}
+		base := map[string]interface{}{"model": "gpt-6.2-sol"}
 		result := MergeAggregationConfig(base, nil, nil)
-		if result["model"] != "gpt-4o" {
-			t.Errorf("expected model gpt-4o, got %v", result["model"])
+		if result["model"] != "gpt-6.2-sol" {
+			t.Errorf("expected model gpt-6.2-sol, got %v", result["model"])
 		}
 	})
 
@@ -195,7 +195,7 @@ func TestMergeAggregationConfig(t *testing.T) {
 	})
 
 	t.Run("merges provider when not present", func(t *testing.T) {
-		base := map[string]interface{}{"model": "gpt-4o"}
+		base := map[string]interface{}{"model": "gpt-6.2-sol"}
 		provider := map[string]interface{}{"order": []string{"Azure"}}
 		result := MergeAggregationConfig(base, provider, nil)
 		if result["openRouterProvider"] == nil {
@@ -214,7 +214,7 @@ func TestMergeAggregationConfig(t *testing.T) {
 	})
 
 	t.Run("merges reasoning when not present", func(t *testing.T) {
-		base := map[string]interface{}{"model": "gpt-4o"}
+		base := map[string]interface{}{"model": "gpt-6.2-sol"}
 		reasoning := map[string]interface{}{"effort": "high"}
 		result := MergeAggregationConfig(base, nil, reasoning)
 		if result["openRouterReasoning"] == nil {

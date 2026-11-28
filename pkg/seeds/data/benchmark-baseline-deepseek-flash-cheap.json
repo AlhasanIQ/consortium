@@ -1,10 +1,10 @@
 {
   "version": "1.0.0",
-  "id": "benchmark-math-baseline-deepseek-v4-flash-cheap",
-  "name": "Benchmark Math-500 Baseline DeepSeek V4 Flash (Cheap)",
-  "description": "Single-model math benchmark wrapper with expression output",
+  "id": "benchmark-baseline-deepseek-flash-cheap",
+  "name": "Benchmark Baseline DeepSeek V4.1 Flash (Cheap)",
+  "description": "Single-model baseline: DeepSeek V4.1 Flash answers directly, then contract agent extracts benchmark_answer",
   "created_at": "2026-02-26T00:00:00Z",
-  "updated_at": "2026-02-28T00:00:00Z",
+  "updated_at": "2026-02-26T00:00:00Z",
   "nodes": [
     {
       "id": "input-prompt",
@@ -17,7 +17,7 @@
         "type": "input",
         "label": "Benchmark Question",
         "config": {
-          "description": "A math benchmark question",
+          "description": "A multiple-choice benchmark question with labeled options",
           "maxTokens": -1,
           "name": "user_prompt",
           "schema": {
@@ -38,11 +38,11 @@
       },
       "data": {
         "type": "agent",
-        "label": "DeepSeek V4 Flash",
+        "label": "DeepSeek V4.1 Flash",
         "config": {
           "maxTokens": -1,
-          "model": "deepseek/deepseek-v4-flash",
-          "name": "DeepSeek V4 Flash",
+          "model": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -50,7 +50,44 @@
           "systemPrompt": "You are an expert problem solver. Think through problems carefully:\n1. Identify what is being asked\n2. Consider the key facts and evidence\n3. Reason step by step through the problem\n4. Check your reasoning for errors or gaps\n5. State your final answer clearly\n\nBe precise and thorough. If you are uncertain, explain why.",
           "temperature": 0,
           "timeoutSeconds": 180,
-          "userPrompt": "You are solving a math reasoning problem.\nProvide concise, correct derivation steps.\nEnd with exactly one line in this format:\nFinal answer: <your final expression>\n\n{{user_prompt}}",
+          "userPrompt": "You are solving a multiple-choice question.\nChoose exactly one option and explain briefly why it is correct and not other options.\nRespond in this format:\nFinal answer: <ONE UPPERCASE LETTER>\nReasoning: <concise reasoning>\n\n{{user_prompt}}\n\nRemember: include both the final answer line and a brief reasoning line.",
+          "retryPolicy": {
+            "max_attempts": 5,
+            "backoff_ms": 1000,
+            "backoff_multiply": 2,
+            "max_backoff_ms": 30000
+          }
+        }
+      }
+    },
+    {
+      "id": "agent-contract",
+      "type": "contract_extract",
+      "position": {
+        "x": 120,
+        "y": 720
+      },
+      "data": {
+        "type": "contract_extract",
+        "label": "Benchmark Contract",
+        "config": {
+          "sourceVariable": "agent-solver",
+          "extractionPatterns": [
+            "^\\s*([A-Za-z])\\s*$",
+            "(?i)\\b(?:final\\s+answer|answer)\\b(?:\\s+is)?\\s*[:\\-]?\\s*\\(?\\s*([A-Za-z])\\s*\\)?\\s*(?:$|\\n|[^A-Za-z])",
+            "^\\s*\\(?\\s*([A-Za-z])\\s*\\)?[\\.\\):\\-]"
+          ],
+          "maxTokens": 1024,
+          "model": "deepseek/deepseek-v4.1-flash",
+          "name": "Benchmark Contract",
+          "openRouterReasoning": {
+            "effort": "none"
+          },
+          "provider": "openrouter",
+          "systemPrompt": "You are a benchmark answer extractor, not a solver. Use ONLY the text in the section titled \"Reasoning answer\" as the source of truth. Do NOT use external knowledge or re-evaluate the question. Extract the final selected option from that section and return exactly one uppercase letter (A-Z), with no punctuation or explanation.",
+          "temperature": 0,
+          "timeoutSeconds": 20,
+          "userPrompt": "Question and options:\n{{user_prompt}}\n\nReasoning answer (source of truth):\n{{agent-solver}}\n\nDo NOT solve the question. Read the Reasoning answer section and return only the extracted final option letter:",
           "retryPolicy": {
             "max_attempts": 5,
             "backoff_ms": 1000,
@@ -65,14 +102,14 @@
       "type": "aggregation",
       "position": {
         "x": 210,
-        "y": 720
+        "y": 1070
       },
       "data": {
         "type": "aggregation",
         "label": "Benchmark Answer Aggregation",
         "config": {
           "name": "Benchmark Answer Aggregation",
-          "description": "Canonical math benchmark answer output",
+          "description": "Canonical benchmark answer output",
           "aggregationMethod": "collect",
           "aggregationConfig": {},
           "timeoutSeconds": 120,
@@ -88,14 +125,14 @@
       "type": "result",
       "position": {
         "x": 240,
-        "y": 1090
+        "y": 1440
       },
       "data": {
         "type": "result",
         "label": "Benchmark Answer",
         "config": {
           "name": "benchmark_answer",
-          "description": "Canonical math benchmark answer output",
+          "description": "Canonical benchmark answer output",
           "outputFormat": "text"
         }
       }
@@ -103,14 +140,19 @@
   ],
   "edges": [
     {
-      "id": "edge-agent-solver-aggregation-benchmark-answer",
-      "source": "agent-solver",
-      "target": "aggregation-benchmark-answer"
-    },
-    {
       "id": "edge-input-solver",
       "source": "input-prompt",
       "target": "agent-solver"
+    },
+    {
+      "id": "edge-solver-contract",
+      "source": "agent-solver",
+      "target": "agent-contract"
+    },
+    {
+      "id": "edge-agent-contract-aggregation-benchmark-answer",
+      "source": "agent-contract",
+      "target": "aggregation-benchmark-answer"
     },
     {
       "id": "edge-aggregation-benchmark-answer-result-benchmark-answer",
@@ -120,12 +162,10 @@
   ],
   "metadata": {
     "tags": [
-      "baseline",
       "benchmark",
-      "deepseek-flash",
-      "math-500",
-      "non-mcqa",
-      "single-model"
+      "baseline",
+      "single-model",
+      "deepseek-flash"
     ]
   },
   "optimize": {
@@ -134,8 +174,8 @@
         "path": "nodes[agent-solver].data.config.model",
         "type": "model",
         "candidates": [
-          "xiaomi/mimo-v2.5",
-          "deepseek/deepseek-v4-flash",
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
           "minimax/minimax-m3"
         ],
         "group": "agent_models"
@@ -147,6 +187,31 @@
       },
       {
         "path": "nodes[agent-solver].data.config.temperature",
+        "type": "float",
+        "range": {
+          "min": 0,
+          "max": 1,
+          "step": 0.1
+        },
+        "group": "agent_temperatures"
+      },
+      {
+        "path": "nodes[agent-contract].data.config.model",
+        "type": "model",
+        "candidates": [
+          "xiaomi/mimo-v2.6-flash",
+          "deepseek/deepseek-v4.1-flash",
+          "minimax/minimax-m3"
+        ],
+        "group": "agent_models"
+      },
+      {
+        "path": "nodes[agent-contract].data.config.systemPrompt",
+        "type": "prompt",
+        "group": "agent_prompts"
+      },
+      {
+        "path": "nodes[agent-contract].data.config.temperature",
         "type": "float",
         "range": {
           "min": 0,

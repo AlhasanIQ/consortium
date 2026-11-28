@@ -24,7 +24,7 @@ func TestBuildExecutionWorkflow(t *testing.T) {
 				Data: WorkflowNodeData{
 					Type: "agent",
 					Config: WorkflowNodeConfig{
-						Model:        "openai/gpt-5-mini",
+						Model:        "openai/gpt-6-luna",
 						SystemPrompt: "System {{user_prompt}}",
 						UserPrompt:   "{{user_prompt}}",
 						Temperature:  0.2,
@@ -38,7 +38,7 @@ func TestBuildExecutionWorkflow(t *testing.T) {
 				Data: WorkflowNodeData{
 					Type: "agent",
 					Config: WorkflowNodeConfig{
-						Model:      "google/gemini-2.5-flash",
+						Model:      "google/gemini-3.8-flash",
 						UserPrompt: "{{prompt}}",
 					},
 				},
@@ -53,7 +53,7 @@ func TestBuildExecutionWorkflow(t *testing.T) {
 						OutputFormat:      "text",
 						AggregationMethod: "peer_matrix",
 						AggregationConfig: map[string]interface{}{
-							"judge_model": "openai/gpt-5-mini",
+							"judge_model": "openai/gpt-6-luna",
 						},
 					},
 				},

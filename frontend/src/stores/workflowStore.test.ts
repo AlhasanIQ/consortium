@@ -219,7 +219,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -276,7 +276,7 @@ describe('WorkflowStore replay mode', () => {
 
     useWorkflowStore.getState().updateNodeConfig('agent-a', {
       alias: 'agent-a',
-      model: 'openai/gpt-5',
+      model: 'openai/gpt-6.2-sol',
       prompt: 'updated reasoning prompt',
     });
 
@@ -284,7 +284,7 @@ describe('WorkflowStore replay mode', () => {
     expect(state.nodes.some((node) => node.id === 'agg--frame')).toBe(false);
     expect(state.nodes.some((node) => node.id === 'agg--score-agent-a')).toBe(false);
     expect(state.nodes.find((node) => node.id === 'agent-a')?.data.config).toMatchObject({
-      model: 'openai/gpt-5',
+      model: 'openai/gpt-6.2-sol',
       prompt: 'updated reasoning prompt',
     });
     expect(state.edges).toEqual(edges);
@@ -312,7 +312,7 @@ describe('WorkflowStore replay mode', () => {
       id: 'agent-b',
       type: 'agent',
       position: { x: -260, y: 0 },
-      data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-5-mini' } },
+      data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-6-luna' } },
     };
     const nodes = [upstreamNode, ...aggregationPreviewBaseNodes()];
     const edges = [{ id: 'agent-b-agent-a', source: 'agent-b', target: 'agent-a' }, ...aggregationPreviewBaseEdges()];
@@ -465,7 +465,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-b',
         type: 'agent',
         position: { x: -260, y: 0 },
-        data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'audit',
@@ -511,7 +511,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -556,7 +556,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -603,7 +603,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 160, y: 120 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -654,7 +654,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 160, y: 120 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -701,7 +701,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 160, y: 120 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -764,7 +764,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 160, y: 120 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -827,7 +827,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg-a',
@@ -845,7 +845,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-b',
         type: 'agent',
         position: { x: 0, y: 220 },
-        data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent B', config: { alias: 'agent-b', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg-b',
@@ -885,7 +885,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -919,7 +919,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg-a',
@@ -995,7 +995,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg',
@@ -1187,7 +1187,7 @@ describe('WorkflowStore replay mode', () => {
         id: 'agent-a',
         type: 'agent',
         position: { x: 0, y: 0 },
-        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+        data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
       },
       {
         id: 'agg-a',
@@ -1255,7 +1255,7 @@ function aggregationPreviewBaseNodes(): Node<NodeData>[] {
       id: 'agent-a',
       type: 'agent',
       position: { x: 0, y: 0 },
-      data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-5-mini' } },
+      data: { type: 'agent', label: 'Agent A', config: { alias: 'agent-a', model: 'openai/gpt-6-luna' } },
     },
     {
       id: 'agg',
@@ -1306,7 +1306,7 @@ function compilePreview(anchorID = 'agg', inputID = 'agent-a', presentationResul
       {
         id: `${anchorID}--score-${inputID}`,
         type: 'prompt',
-        model: 'openai/gpt-5-mini',
+        model: 'openai/gpt-6-luna',
         metadata: { label: `Score ${inputID}`, source_node_id: `score-${inputID}` },
       },
       {

@@ -61,7 +61,7 @@ func TestMigrationSafety_NullDurableFields(t *testing.T) {
 	job := &Job{
 		ID:          "legacy-1",
 		Description: "Legacy job",
-		Model:       "gpt-4",
+		Model:       "gpt-6.2-sol",
 		Status:      "completed",
 	}
 	if err := store.CreateExecution(job); err != nil {

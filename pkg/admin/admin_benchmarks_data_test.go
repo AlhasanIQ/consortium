@@ -591,7 +591,7 @@ func TestBenchmarkData_ConvertAttemptDetailRoundTrip(t *testing.T) {
 		FailureReason:        "timeout",
 		OutputSource:         "openrouter",
 		ContractNodeID:       "node-1",
-		ContractModel:        "gpt-4",
+		ContractModel:        "gpt-6.2-sol",
 		ContractFinishReason: "stop",
 		ContractTokensOutput: 45,
 		ContractMaxTokens:    1024,

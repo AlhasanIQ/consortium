@@ -14,7 +14,7 @@ const (
 	legacyAggMethodPeerMatrix  = "peer_matrix"
 	legacyAggMethodDebate      = "debate_decide"
 	legacyAggMethodMajority    = "majority_vote"
-	defaultAggregationModel    = "deepseek/deepseek-v4-flash"
+	defaultAggregationModel    = "deepseek/deepseek-v4.1-flash"
 	legacyExtractionPatternMCQ = `(?i)(?:final answer|answer)\s*(?:is)?\s*[:\-\s]\s*\(?([A-Z])\)?\b`
 )
 

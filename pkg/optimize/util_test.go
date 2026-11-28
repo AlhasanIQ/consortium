@@ -80,7 +80,7 @@ func TestBuildParentParamValues_NilParent(t *testing.T) {
 func TestBuildParentParamValues_Complete(t *testing.T) {
 	parent := &Organism{
 		ParamValues: map[string]string{
-			"nodes[a].data.config.model": `"gpt-4"`,
+			"nodes[a].data.config.model": `"gpt-6.2-sol"`,
 			"nodes[a].data.config.temp":  "0.5",
 		},
 	}
@@ -97,19 +97,19 @@ func TestBuildParentParamValues_Complete(t *testing.T) {
 	if len(values) != 2 {
 		t.Fatalf("expected 2 values, got %d", len(values))
 	}
-	if values["nodes[a].data.config.model"] != `"gpt-4"` {
-		t.Errorf("model = %q, want %q", values["nodes[a].data.config.model"], `"gpt-4"`)
+	if values["nodes[a].data.config.model"] != `"gpt-6.2-sol"` {
+		t.Errorf("model = %q, want %q", values["nodes[a].data.config.model"], `"gpt-6.2-sol"`)
 	}
 }
 
 func TestBuildParentParamValues_FillsFromWorkflowJSON(t *testing.T) {
 	parent := &Organism{
 		ParamValues: map[string]string{
-			"nodes[a].data.config.model": `"gpt-4"`,
+			"nodes[a].data.config.model": `"gpt-6.2-sol"`,
 		},
 		WorkflowJSON: json.RawMessage(`{
 			"nodes": [
-				{"id": "a", "data": {"config": {"model": "gpt-4", "temperature": 0.7}}}
+				{"id": "a", "data": {"config": {"model": "gpt-6.2-sol", "temperature": 0.7}}}
 			]
 		}`),
 	}
@@ -137,7 +137,7 @@ func TestNewChildOrganism(t *testing.T) {
 		ID:       "parent-id",
 		OptRunID: "run-123",
 	}
-	values := map[string]string{"nodes[a].data.config.model": `"claude-3"`}
+	values := map[string]string{"nodes[a].data.config.model": `"claude-sonnet-5.5"`}
 	child := newChildOrganism(parent, 2, "llm", "  test mutation  ", values)
 
 	if child.ID == "" {

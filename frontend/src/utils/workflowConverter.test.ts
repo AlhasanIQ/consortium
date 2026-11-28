@@ -48,7 +48,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Test' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Test' },
           },
         },
       ];
@@ -102,7 +102,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'Summarize this book',
             },
           },
@@ -142,7 +142,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'You summarize books like a professional reviewer.',
             },
           },
@@ -185,7 +185,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'Summarize the book {{bookname}} professionally.',
             },
           },
@@ -229,7 +229,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'Analyze this book.',
             },
           },
@@ -261,7 +261,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'Generate a random story.',
             },
           },
@@ -309,7 +309,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Agent',
             config: {
-              model: 'openai/gpt-4o-mini',
+              model: 'openai/gpt-6-luna',
               systemPrompt: 'Answer {{query}}',
               temperature: 0.5,
               maxTokens: 500,
@@ -324,7 +324,7 @@ describe('workflowConverter', () => {
 
       expect(workflow.nodes[0].temperature).toBe(0.5);
       expect(workflow.nodes[0].max_tokens).toBe(500);
-      expect(workflow.nodes[0].model).toBe('openai/gpt-4o-mini');
+      expect(workflow.nodes[0].model).toBe('openai/gpt-6-luna');
     });
 
     it('uses the platform default model when builder agent nodes omit a model', () => {
@@ -357,7 +357,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer.' },
           },
         },
         {
@@ -418,7 +418,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Test prompt' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Test prompt' },
           },
         },
         {
@@ -468,7 +468,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'True Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Yes response' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Yes response' },
           },
         },
         {
@@ -478,7 +478,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'False Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'No response' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'No response' },
           },
         },
       ];
@@ -522,7 +522,7 @@ describe('workflowConverter', () => {
             type: 'agent',
             label: 'Repair Call',
             config: {
-              model: 'openai/gpt-5-mini',
+              model: 'openai/gpt-6.1-terra',
               systemPrompt: '',
               userPrompt: 'Return the winner',
               aggregationInternalState: 'forked',
@@ -581,7 +581,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Respond.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Respond.' },
           },
         },
         {
@@ -631,7 +631,7 @@ describe('workflowConverter', () => {
             data: {
               type: 'agent',
               label: 'Agent',
-              config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Respond.' },
+              config: { model: 'openai/gpt-6-luna', systemPrompt: 'Respond.' },
             },
           },
           {
@@ -667,7 +667,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer A.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer A.' },
           },
         },
         {
@@ -677,7 +677,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer B.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer B.' },
           },
         },
         {
@@ -721,7 +721,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent 1',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer.' },
           },
         },
         {
@@ -731,7 +731,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent 2',
-            config: { model: 'anthropic/claude-sonnet-4.5', systemPrompt: 'Answer.' },
+            config: { model: 'anthropic/claude-sonnet-5.5', systemPrompt: 'Answer.' },
           },
         },
         {
@@ -744,7 +744,7 @@ describe('workflowConverter', () => {
             config: {
               aggregationMethod: 'judge',
               aggregationConfig: {
-                judge_model: 'openai/gpt-5-mini',
+                judge_model: 'openai/gpt-6.1-terra',
                 system_prompt: 'Judge.',
                 prompt: '{{responses}}',
                 temperature: 0,
@@ -779,7 +779,7 @@ describe('workflowConverter', () => {
       expect(aggregationRuntimeNode?.output_name).toBe('final_answer');
       expect(aggregationRuntimeNode?.aggregation_method).toBe('judge');
       expect(aggregationRuntimeNode?.aggregation_config).toMatchObject({
-        judge_model: 'openai/gpt-5-mini',
+        judge_model: 'openai/gpt-6.1-terra',
         max_tokens: -1,
         repair_max_tokens: 256,
       });
@@ -802,7 +802,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent A',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer A.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer A.' },
           },
         },
         {
@@ -812,7 +812,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent B',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer B.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer B.' },
           },
         },
         {
@@ -869,7 +869,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent A',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer A.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer A.' },
           },
         },
         {
@@ -879,7 +879,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent B',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer B.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer B.' },
           },
         },
         {
@@ -943,7 +943,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent A',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer A.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer A.' },
           },
         },
         {
@@ -953,7 +953,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent B',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer B.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer B.' },
           },
         },
         {
@@ -968,7 +968,7 @@ describe('workflowConverter', () => {
               aggregationWorkflowId: 'aggregation-scoring',
               benchmarkOutputPackaging: true,
               aggregationConfig: {
-                judge_model: 'openai/gpt-5-mini',
+                judge_model: 'openai/gpt-6.1-terra',
                 system_prompt: 'Judge.',
                 prompt: '{{responses}}',
               },
@@ -1134,7 +1134,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent A',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer A.' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer A.' },
           },
         },
         {
@@ -1201,7 +1201,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Test' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Test' },
           },
         },
       ];
@@ -1356,7 +1356,7 @@ describe('workflowConverter', () => {
           data: {
             type: 'agent',
             label: 'Agent',
-            config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Process' },
+            config: { model: 'openai/gpt-6-luna', systemPrompt: 'Process' },
           },
         },
         {
@@ -1530,7 +1530,7 @@ describe('workflowValidation - aggregation', () => {
     data: {
       type: 'agent',
       label: 'Agent',
-      config: { model: 'openai/gpt-4o-mini', systemPrompt: 'Answer.' },
+      config: { model: 'openai/gpt-6-luna', systemPrompt: 'Answer.' },
     },
   };
   const aggregationNode: Node<NodeData> = {
@@ -1610,7 +1610,7 @@ describe('workflowValidation - aggregation', () => {
         config: {
           ...resultNode.data.config,
           aggregationMethod: 'judge',
-          aggregationConfig: { judge_model: 'openai/gpt-5-mini' },
+          aggregationConfig: { judge_model: 'openai/gpt-6.1-terra' },
         },
       },
     };
@@ -1648,7 +1648,7 @@ describe('workflowConverter - contract_extract', () => {
           type: 'contract_extract',
           label: 'Contract Extract',
           config: {
-            model: 'x-ai/grok-4.1-fast',
+            model: 'x-ai/grok-4.7',
             systemPrompt: 'Extract one letter',
             userPrompt: 'Source: {{agent-solver}}',
             sourceVariable: 'agent-solver',
@@ -2029,7 +2029,7 @@ describe('workflowConverter - novo_run', () => {
         data: {
           type: 'agent',
           label: 'Classical Agent',
-          config: { model: 'openai/gpt-4o-mini', userPrompt: 'Bridge' },
+          config: { model: 'openai/gpt-6-luna', userPrompt: 'Bridge' },
         },
       },
       {
@@ -2313,7 +2313,7 @@ describe('workflowValidation - contract_extract', () => {
           type: 'contract_extract',
           label: 'Contract',
           config: {
-            model: 'x-ai/grok-4.1-fast',
+            model: 'x-ai/grok-4.7',
             systemPrompt: 'Extract answer',
           },
         },
@@ -2480,14 +2480,14 @@ describe('runtimeWorkflowToWorkflowFile', () => {
         {
           id: 'agent-a',
           type: 'prompt',
-          model: 'openai/gpt-4o-mini',
+          model: 'openai/gpt-6-luna',
           prompt: 'Answer A.',
           max_tokens: 256,
         },
         {
           id: 'agent-b',
           type: 'prompt',
-          model: 'anthropic/claude-sonnet-4.5',
+          model: 'anthropic/claude-sonnet-5.5',
           prompt: 'Answer B.',
           max_tokens: 256,
         },
@@ -2498,7 +2498,7 @@ describe('runtimeWorkflowToWorkflowFile', () => {
           output_format: 'text',
           aggregation_method: 'judge',
           aggregation_config: {
-            judge_model: 'openai/gpt-5-mini',
+            judge_model: 'openai/gpt-6.1-terra',
             system_prompt: 'Judge.',
             prompt: '{{responses}}',
             temperature: 0,
@@ -2542,7 +2542,7 @@ describe('runtimeWorkflowToWorkflowFile', () => {
     const aggregationNode = file.nodes.find((node) => node.id === 'agg-judge');
     expect(aggregationNode?.data.config.aggregationMethod).toBe('judge');
     expect(aggregationNode?.data.config.aggregationConfig).toMatchObject({
-      judge_model: 'openai/gpt-5-mini',
+      judge_model: 'openai/gpt-6.1-terra',
       max_tokens: -1,
     });
     expect(aggregationNode?.data.config.retryMaxAttempts).toBe(1);
@@ -2561,13 +2561,13 @@ describe('runtimeWorkflowToWorkflowFile', () => {
         {
           id: 'agent-a',
           type: 'prompt',
-          model: 'openai/gpt-4o-mini',
+          model: 'openai/gpt-6-luna',
           prompt: 'Answer A.',
         },
         {
           id: 'agent-b',
           type: 'prompt',
-          model: 'openai/gpt-4o-mini',
+          model: 'openai/gpt-6-luna',
           prompt: 'Answer B.',
         },
         {

@@ -98,8 +98,8 @@ func TestWorkflowConverter_AggregationMacroWithWorkflowIDBecomesWorkflowRef(t *t
 	raw := `{
 	  "id":"parent",
 	  "nodes":[
-	    {"id":"agent-a","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-4o-mini","userPrompt":"Answer A","maxTokens":256}}},
-	    {"id":"agent-b","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-4o-mini","userPrompt":"Answer B","maxTokens":256}}},
+	    {"id":"agent-a","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-6-luna","userPrompt":"Answer A","maxTokens":256}}},
+	    {"id":"agent-b","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-6-luna","userPrompt":"Answer B","maxTokens":256}}},
 	    {"id":"agg","type":"aggregation","data":{"type":"aggregation","config":{
 	      "aggregationMethod":"majority_vote",
 	      "aggregationWorkflowId":"aggregation-majority-vote",
@@ -169,11 +169,11 @@ func TestWorkflowConverter_AggregationMacroWithoutWorkflowIDStaysLegacyResult(t 
 	raw := `{
 	  "id":"parent",
 	  "nodes":[
-	    {"id":"agent-a","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-4o-mini","userPrompt":"Answer A","maxTokens":256}}},
-	    {"id":"agent-b","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-4o-mini","userPrompt":"Answer B","maxTokens":256}}},
+	    {"id":"agent-a","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-6-luna","userPrompt":"Answer A","maxTokens":256}}},
+	    {"id":"agent-b","type":"agent","data":{"type":"agent","config":{"model":"openai/gpt-6-luna","userPrompt":"Answer B","maxTokens":256}}},
 	    {"id":"agg","type":"aggregation","data":{"type":"aggregation","config":{
 	      "aggregationMethod":"judge",
-	      "aggregationConfig":{"judge_model":"openai/gpt-4o-mini","prompt":"Pick one","repair_max_tokens":16}
+	      "aggregationConfig":{"judge_model":"openai/gpt-6-luna","prompt":"Pick one","repair_max_tokens":16}
 	    }}},
 	    {"id":"visible-result","type":"result","data":{"type":"result","config":{"name":"final_answer","outputFormat":"text"}}}
 	  ],
@@ -525,7 +525,7 @@ func TestWorkflowFromDefinitionNovoRunAutoInheritFromNearestNovomoAncestor(t *te
 				"timeoutSeconds":120
 			}}},
 			{"id":"classical-agent","type":"agent","data":{"type":"agent","config":{
-				"model":"openai/gpt-4o-mini",
+				"model":"openai/gpt-6-luna",
 				"userPrompt":"Bridge",
 				"maxTokens":1000
 			}}},
@@ -643,7 +643,7 @@ func TestWorkflowFromDefinitionAgentToolsMetadata(t *testing.T) {
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"contract","type":"agent","data":{"type":"agent","config":{
 				"name":"Benchmark Contract",
-				"model":"openai/gpt-4o-mini",
+				"model":"openai/gpt-6-luna",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":1024,
 				"tools":[
@@ -697,7 +697,7 @@ func TestWorkflowFromDefinitionAgentOpenRouterProviderMetadata(t *testing.T) {
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"agent","type":"agent","data":{"type":"agent","config":{
 				"name":"Provider-Routed Agent",
-				"model":"openai/gpt-4o-mini",
+				"model":"openai/gpt-6-luna",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":1024,
 				"openRouterProvider":{
@@ -748,7 +748,7 @@ func TestWorkflowFromDefinitionAgentOpenRouterReasoningMetadata(t *testing.T) {
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"agent","type":"agent","data":{"type":"agent","config":{
 				"name":"Reasoning Agent",
-				"model":"xiaomi/mimo-v2-flash",
+				"model":"xiaomi/mimo-v2.6-flash",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":1024,
 				"openRouterReasoning":{
@@ -794,14 +794,14 @@ func TestWorkflowFromDefinitionResultOpenRouterConfigMergedIntoAggregationConfig
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"agent","type":"agent","data":{"type":"agent","config":{
 				"name":"Reasoning Agent",
-				"model":"xiaomi/mimo-v2-flash",
+				"model":"xiaomi/mimo-v2.6-flash",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":1024
 			}}},
 			{"id":"result","type":"result","data":{"type":"result","config":{
 				"name":"answer",
 				"aggregationMethod":"judge",
-				"aggregationConfig":{"judge_model":"openai/gpt-4o-mini"},
+				"aggregationConfig":{"judge_model":"openai/gpt-6-luna"},
 				"openRouterProvider":{"only":["OpenAI"],"allow_fallbacks":false},
 				"openRouterReasoning":{"effort":"high"}
 			}}}
@@ -826,7 +826,7 @@ func TestWorkflowFromDefinitionResultOpenRouterConfigMergedIntoAggregationConfig
 	if result.AggregationConfig == nil {
 		t.Fatalf("expected aggregation config to be set")
 	}
-	if result.AggregationConfig["judge_model"] != "openai/gpt-4o-mini" {
+	if result.AggregationConfig["judge_model"] != "openai/gpt-6-luna" {
 		t.Fatalf("expected judge_model to be preserved, got %+v", result.AggregationConfig["judge_model"])
 	}
 	if result.AggregationConfig["openRouterProvider"] == nil {
@@ -845,7 +845,7 @@ func TestWorkflowFromDefinitionAgentMissingMaxTokensReturnsError(t *testing.T) {
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"agent","type":"agent","data":{"type":"agent","config":{
 				"name":"Reasoning Agent",
-				"model":"xiaomi/mimo-v2-flash",
+				"model":"xiaomi/mimo-v2.6-flash",
 				"userPrompt":"{{user_prompt}}"
 			}}},
 			{"id":"result","type":"result","data":{"type":"result","config":{"name":"answer","aggregationMethod":"collect"}}}
@@ -873,7 +873,7 @@ func TestWorkflowFromDefinitionAgentNegativeMaxTokensPreserved(t *testing.T) {
 			{"id":"input","type":"input","data":{"type":"input","config":{"name":"user_prompt"}}},
 			{"id":"agent","type":"agent","data":{"type":"agent","config":{
 				"name":"Reasoning Agent",
-				"model":"xiaomi/mimo-v2-flash",
+				"model":"xiaomi/mimo-v2.6-flash",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":-1
 			}}},
@@ -917,7 +917,7 @@ func TestWorkflowFromDefinitionContractExtract(t *testing.T) {
 					"^\\s*\\(?\\s*([A-Za-z])\\s*\\)?[\\.\\):\\-]"
 				],
 				"name":"Benchmark Contract",
-				"model":"x-ai/grok-4.1-fast",
+				"model":"x-ai/grok-4.7",
 				"systemPrompt":"Extract answer.",
 				"userPrompt":"Source: {{child}}\nExtract:",
 				"temperature":0,
@@ -960,8 +960,8 @@ func TestWorkflowFromDefinitionContractExtract(t *testing.T) {
 	}
 
 	// Verify model and prompt preserved for LLM fallback
-	if contract.Model != "x-ai/grok-4.1-fast" {
-		t.Fatalf("expected model x-ai/grok-4.1-fast, got %s", contract.Model)
+	if contract.Model != "x-ai/grok-4.7" {
+		t.Fatalf("expected model x-ai/grok-4.7, got %s", contract.Model)
 	}
 	if contract.SystemPrompt != "Extract answer." {
 		t.Fatalf("expected system prompt preserved, got %q", contract.SystemPrompt)
@@ -1002,7 +1002,7 @@ func TestWorkflowFromDefinitionContractExtractNoPatterns(t *testing.T) {
 			{"id":"agent-contract","type":"contract_extract","data":{"type":"contract_extract","config":{
 				"sourceVariable":"input",
 				"name":"Contract",
-				"model":"x-ai/grok-4.1-fast",
+				"model":"x-ai/grok-4.7",
 				"userPrompt":"{{user_prompt}}",
 				"maxTokens":1024
 			}}},

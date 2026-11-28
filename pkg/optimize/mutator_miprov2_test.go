@@ -401,7 +401,7 @@ func TestBuildMIPROv2MutationPrompt_NodeTracesIncluded(t *testing.T) {
 			ItemID:        "q1",
 			CorrectAnswer: "A",
 			Predicted:     "B",
-			NodeTraces:    []FailureNodeTrace{{NodeID: "step-1", Model: "gpt-4o", Output: "intermediate output"}},
+			NodeTraces:    []FailureNodeTrace{{NodeID: "step-1", Model: "gpt-6.1-terra", Output: "intermediate output"}},
 		},
 	}
 	spec := &OptimizeSpec{
@@ -420,7 +420,7 @@ func TestBuildMIPROv2MutationPrompt_AgentVotesSummary(t *testing.T) {
 			CorrectAnswer: "A",
 			Predicted:     "B",
 			AgentAnswers: []FailureAgentAnswer{
-				{Model: "gpt-4", Answer: "A", ParseOK: true, Correct: true},
+				{Model: "gpt-6.2-sol", Answer: "A", ParseOK: true, Correct: true},
 				{Model: "claude", Answer: "B", ParseOK: true, Correct: false},
 			},
 		},

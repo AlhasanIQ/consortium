@@ -18,7 +18,7 @@ func TestParseWorkflowFile_ValidWorkflow(t *testing.T) {
 					"type": "llm_call",
 					"label": "Node One",
 					"config": {
-						"model": "gpt-4",
+						"model": "gpt-6.2-sol",
 						"systemPrompt": "You are helpful.",
 						"userPrompt": "Hello",
 						"temperature": 0.7,
@@ -49,8 +49,8 @@ func TestParseWorkflowFile_ValidWorkflow(t *testing.T) {
 	if wf.Nodes[0].ID != "node-1" {
 		t.Errorf("node ID = %q, want %q", wf.Nodes[0].ID, "node-1")
 	}
-	if wf.Nodes[0].Data.Config.Model != "gpt-4" {
-		t.Errorf("node model = %q, want %q", wf.Nodes[0].Data.Config.Model, "gpt-4")
+	if wf.Nodes[0].Data.Config.Model != "gpt-6.2-sol" {
+		t.Errorf("node model = %q, want %q", wf.Nodes[0].Data.Config.Model, "gpt-6.2-sol")
 	}
 	if wf.Nodes[0].Data.Config.Temperature != 0.7 {
 		t.Errorf("node temperature = %v, want %v", wf.Nodes[0].Data.Config.Temperature, 0.7)

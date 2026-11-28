@@ -45,7 +45,7 @@ func TestTraceFullLifecycle(t *testing.T) {
 		StartedAt:  now,
 		DurationMs: 250.5,
 		Attributes: map[string]any{
-			"model":        "gpt-4",
+			"model":        "gpt-6.2-sol",
 			"tokens_input": 42,
 		},
 	}
@@ -162,8 +162,8 @@ func TestTraceFullLifecycle(t *testing.T) {
 	}
 
 	// Verify attributes round-trip through JSON correctly.
-	if model, ok := rootSpan.Attributes["model"].(string); !ok || model != "gpt-4" {
-		t.Errorf("Expected attribute model='gpt-4', got %v", rootSpan.Attributes["model"])
+	if model, ok := rootSpan.Attributes["model"].(string); !ok || model != "gpt-6.2-sol" {
+		t.Errorf("Expected attribute model='gpt-6.2-sol', got %v", rootSpan.Attributes["model"])
 	}
 	// JSON numbers deserialize as float64.
 	if tokensInput, ok := rootSpan.Attributes["tokens_input"].(float64); !ok || tokensInput != 42 {
@@ -312,7 +312,7 @@ func TestTraceErrorSpanCapture(t *testing.T) {
 			"error_message": "provider returned HTTP 504 after 30s",
 			"retry_count":   float64(3),
 			"provider":      "openrouter",
-			"model":         "anthropic/claude-3-opus",
+			"model":         "anthropic/claude-opus-5.5",
 		},
 		ToolCallID: "tool-call-abc",
 	}
@@ -361,8 +361,8 @@ func TestTraceErrorSpanCapture(t *testing.T) {
 	if provider, ok := s.Attributes["provider"].(string); !ok || provider != "openrouter" {
 		t.Errorf("Expected attribute provider='openrouter', got %v", s.Attributes["provider"])
 	}
-	if model, ok := s.Attributes["model"].(string); !ok || model != "anthropic/claude-3-opus" {
-		t.Errorf("Expected attribute model='anthropic/claude-3-opus', got %v", s.Attributes["model"])
+	if model, ok := s.Attributes["model"].(string); !ok || model != "anthropic/claude-opus-5.5" {
+		t.Errorf("Expected attribute model='anthropic/claude-opus-5.5', got %v", s.Attributes["model"])
 	}
 
 	// Verify duration.

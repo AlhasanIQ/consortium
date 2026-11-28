@@ -870,8 +870,8 @@ func TestDAGRuntime_ResumeRestoresModelContextKeys(t *testing.T) {
 		ID:   "wf-model-resume",
 		Name: "Model Resume Test",
 		Nodes: []*workflow.Node{
-			{ID: "agent-a", Type: workflow.NodeTypePrompt, Model: "x-ai/grok-4.1-fast", Prompt: "hello"},
-			{ID: "agent-b", Type: workflow.NodeTypePrompt, Model: "minimax/minimax-m2.5", Prompt: "hello"},
+			{ID: "agent-a", Type: workflow.NodeTypePrompt, Model: "x-ai/grok-4.7", Prompt: "hello"},
+			{ID: "agent-b", Type: workflow.NodeTypePrompt, Model: "minimax/minimax-m3", Prompt: "hello"},
 			{ID: "n3", Type: workflow.NodeTypePrompt, Model: "mock-model", Prompt: "combine {{agent-a}} {{agent-b}}"},
 		},
 		Edges: []*workflow.Edge{
@@ -885,8 +885,8 @@ func TestDAGRuntime_ResumeRestoresModelContextKeys(t *testing.T) {
 		wf.Name,
 		wf.Description,
 		[]runtime.NodeForFreeze{
-			{ID: "agent-a", Type: string(workflow.NodeTypePrompt), Model: "x-ai/grok-4.1-fast", Prompt: "hello"},
-			{ID: "agent-b", Type: string(workflow.NodeTypePrompt), Model: "minimax/minimax-m2.5", Prompt: "hello"},
+			{ID: "agent-a", Type: string(workflow.NodeTypePrompt), Model: "x-ai/grok-4.7", Prompt: "hello"},
+			{ID: "agent-b", Type: string(workflow.NodeTypePrompt), Model: "minimax/minimax-m3", Prompt: "hello"},
 			{ID: "n3", Type: string(workflow.NodeTypePrompt), Model: "mock-model", Prompt: "combine {{agent-a}} {{agent-b}}"},
 		},
 		[]runtime.EdgeForFreeze{
@@ -1006,12 +1006,12 @@ func TestDAGRuntime_ResumeRestoresModelContextKeys(t *testing.T) {
 
 	// Verify __model keys were restored for completed agent nodes
 	modelA, ok := captured["agent-a__model"].(string)
-	if !ok || modelA != "x-ai/grok-4.1-fast" {
-		t.Errorf("expected agent-a__model = 'x-ai/grok-4.1-fast', got %q (ok=%v)", modelA, ok)
+	if !ok || modelA != "x-ai/grok-4.7" {
+		t.Errorf("expected agent-a__model = 'x-ai/grok-4.7', got %q (ok=%v)", modelA, ok)
 	}
 	modelB, ok := captured["agent-b__model"].(string)
-	if !ok || modelB != "minimax/minimax-m2.5" {
-		t.Errorf("expected agent-b__model = 'minimax/minimax-m2.5', got %q (ok=%v)", modelB, ok)
+	if !ok || modelB != "minimax/minimax-m3" {
+		t.Errorf("expected agent-b__model = 'minimax/minimax-m3', got %q (ok=%v)", modelB, ok)
 	}
 
 	// Verify outputs were also restored

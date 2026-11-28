@@ -4,6 +4,7 @@ import type { ConnectionState } from '../types/connection';
 import {
   type AggregationDetails,
   type AggregationMethod,
+  DEFAULT_MODEL,
   DEFAULT_PROMPT_MAX_TOKENS,
   DEFAULT_PROMPT_TEMPERATURE,
   DEFAULT_PROMPT_TIMEOUT_SECONDS,
@@ -420,7 +421,7 @@ export function useEnsembleWebSocket() {
             {
               id: 'synthesize',
               type: 'prompt',
-              model: agents[0]?.model || 'anthropic/claude-4-sonnet-20250522',
+              model: agents[0]?.model || DEFAULT_MODEL,
               ...promptDefaults,
               prompt: `You are a synthesis agent. Multiple AI models have responded to the same question. Combine their responses into a single, coherent answer. Highlight areas of agreement and note any interesting differences or unique insights.
 

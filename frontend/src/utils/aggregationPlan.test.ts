@@ -20,7 +20,7 @@ describe('buildAggregationPlan', () => {
     const plan = buildAggregationPlan({
       method: 'majority_vote',
       inputIds,
-      config: { tie_breaker_method: 'synthesis', tie_breaker_model: 'openai/gpt-4o-mini' },
+      config: { tie_breaker_method: 'synthesis', tie_breaker_model: 'openai/gpt-6-luna' },
     });
 
     expect(plan.title).toBe('Majority Vote');
@@ -44,7 +44,7 @@ describe('buildAggregationPlan', () => {
     const plan = buildAggregationPlan({
       method: 'debate_decide',
       inputIds,
-      config: { judge_model: 'anthropic/claude-sonnet-4.5' },
+      config: { judge_model: 'anthropic/claude-sonnet-5.5' },
     });
 
     expect(plan.title).toBe('Debate & Decide');
@@ -52,7 +52,7 @@ describe('buildAggregationPlan', () => {
   });
 
   it('returns owned model metadata for judge', () => {
-    const plan = buildAggregationPlan({ method: 'judge', inputIds, config: { judge_model: 'openai/gpt-5-mini' } });
+    const plan = buildAggregationPlan({ method: 'judge', inputIds, config: { judge_model: 'openai/gpt-6.1-terra' } });
 
     expect(plan.title).toBe('Judge');
     expect(plan.modelOwnership).toBe('owned');
@@ -62,7 +62,7 @@ describe('buildAggregationPlan', () => {
     const plan = buildAggregationPlan({
       method: 'scoring',
       inputIds,
-      config: { rubric_mode: 'dynamic', scoring_model: 'openai/gpt-5-mini' },
+      config: { rubric_mode: 'dynamic', scoring_model: 'openai/gpt-6.1-terra' },
     });
 
     expect(plan.title).toBe('Scoring');
@@ -72,7 +72,7 @@ describe('buildAggregationPlan', () => {
   });
 
   it('returns owned model metadata for synthesis', () => {
-    const plan = buildAggregationPlan({ method: 'synthesis', inputIds, config: { model: 'openai/gpt-5-mini' } });
+    const plan = buildAggregationPlan({ method: 'synthesis', inputIds, config: { model: 'openai/gpt-6.1-terra' } });
 
     expect(plan.title).toBe('Synthesis');
     expect(plan.modelOwnership).toBe('owned');
@@ -82,7 +82,7 @@ describe('buildAggregationPlan', () => {
     const plan = buildAggregationPlan({
       method: 'peer_matrix',
       inputIds,
-      config: { rubric_mode: 'dynamic', rubric_model: 'openai/gpt-5-mini', max_parallel: 4 },
+      config: { rubric_mode: 'dynamic', rubric_model: 'openai/gpt-6.1-terra', max_parallel: 4 },
     });
 
     expect(plan.title).toBe('Peer Matrix');
@@ -103,7 +103,7 @@ const aggregationAnchor = (): Node<NodeData> => ({
       alias: 'agg-judge',
       aggregationMethod: 'judge',
       aggregationWorkflowId: 'aggregation-judge',
-      aggregationConfig: { judge_model: 'openai/gpt-5-mini' },
+      aggregationConfig: { judge_model: 'openai/gpt-6.1-terra' },
     },
   },
 });

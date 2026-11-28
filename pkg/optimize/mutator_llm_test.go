@@ -338,9 +338,9 @@ func TestFormatNodeTraces(t *testing.T) {
 	})
 
 	t.Run("trace with model", func(t *testing.T) {
-		traces := []FailureNodeTrace{{NodeID: "node-b", Model: "gpt-4", Output: "result"}}
+		traces := []FailureNodeTrace{{NodeID: "node-b", Model: "gpt-6.2-sol", Output: "result"}}
 		got := formatNodeTraces(traces)
-		if !strings.Contains(got, "model=gpt-4") {
+		if !strings.Contains(got, "model=gpt-6.2-sol") {
 			t.Errorf("output should contain model, got %q", got)
 		}
 	})

@@ -335,14 +335,14 @@ func TestCombinatorialMutator_Mutate_Basic(t *testing.T) {
 
 	parent := &Organism{
 		ID:          "parent",
-		ParamValues: map[string]string{"nodes[a].data.config.model": `"gpt-4"`},
+		ParamValues: map[string]string{"nodes[a].data.config.model": `"gpt-6.2-sol"`},
 	}
 	spec := &OptimizeSpec{
 		Params: []ParamDeclaration{
 			{
 				Path:       "nodes[a].data.config.model",
 				Type:       ParamTypeModel,
-				Candidates: []string{"gpt-4", "claude-3"},
+				Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"},
 			},
 		},
 	}
@@ -390,8 +390,8 @@ func TestCombinatorialMutator_Mutate_ChangesAreSorted(t *testing.T) {
 	parent := &Organism{
 		ID: "parent",
 		ParamValues: map[string]string{
-			"nodes[a].data.config.model": `"gpt-4"`,
-			"nodes[b].data.config.model": `"gpt-4"`,
+			"nodes[a].data.config.model": `"gpt-6.2-sol"`,
+			"nodes[b].data.config.model": `"gpt-6.2-sol"`,
 		},
 	}
 	spec := &OptimizeSpec{
@@ -399,13 +399,13 @@ func TestCombinatorialMutator_Mutate_ChangesAreSorted(t *testing.T) {
 			{
 				Path:       "nodes[a].data.config.model",
 				Type:       ParamTypeModel,
-				Candidates: []string{"gpt-4", "claude-3"},
+				Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"},
 				Group:      "models",
 			},
 			{
 				Path:       "nodes[b].data.config.model",
 				Type:       ParamTypeModel,
-				Candidates: []string{"gpt-4", "claude-3"},
+				Candidates: []string{"gpt-6.2-sol", "claude-sonnet-5.5"},
 				Group:      "models",
 			},
 		},

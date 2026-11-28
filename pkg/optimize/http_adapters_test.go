@@ -225,7 +225,7 @@ func TestHTTPBenchmarkEvaluator_GetFailureCases_ParsesAllFields(t *testing.T) {
 					"agent_answers": []interface{}{
 						map[string]interface{}{
 							"node_id":  "node-a",
-							"model":    "gpt-4",
+							"model":    "gpt-6.2-sol",
 							"answer":   "5",
 							"correct":  false,
 							"parse_ok": true,
@@ -284,7 +284,7 @@ func TestHTTPBenchmarkEvaluator_GetFailureCases_ParsesAllFields(t *testing.T) {
 	if aa.NodeID != "node-a" {
 		t.Errorf("AgentAnswer.NodeID: got %q", aa.NodeID)
 	}
-	if aa.Model != "gpt-4" {
+	if aa.Model != "gpt-6.2-sol" {
 		t.Errorf("AgentAnswer.Model: got %q", aa.Model)
 	}
 	if aa.Correct {
@@ -663,7 +663,7 @@ func TestHTTPPopulationStore_UpdateRunStatus_RoutesCorrectly(t *testing.T) {
 
 func TestHTTPPopulationStore_GetParamChanges_RoundTrip(t *testing.T) {
 	wantChanges := []ParamChange{
-		{Path: "nodes[n1].data.config.model", OldValue: "gpt-3.5", NewValue: "gpt-4", Reason: "improve accuracy"},
+		{Path: "nodes[n1].data.config.model", OldValue: "gpt-6-luna", NewValue: "gpt-6.2-sol", Reason: "improve accuracy"},
 	}
 
 	mux := http.NewServeMux()
@@ -777,12 +777,12 @@ func TestExtractNodeTracesFromDetail_ParsesJobSummaries(t *testing.T) {
 				"Nodes": []interface{}{
 					map[string]interface{}{
 						"node_id": "captain",
-						"model":   "gpt-4",
+						"model":   "gpt-6.2-sol",
 						"output":  "The answer is 42",
 					},
 					map[string]interface{}{
 						"node_id": "judge",
-						"model":   "claude-3",
+						"model":   "claude-sonnet-5.5",
 						"output":  "I agree with the captain",
 					},
 				},
@@ -797,7 +797,7 @@ func TestExtractNodeTracesFromDetail_ParsesJobSummaries(t *testing.T) {
 	if traces[0].NodeID != "captain" {
 		t.Errorf("traces[0].NodeID: got %q, want %q", traces[0].NodeID, "captain")
 	}
-	if traces[0].Model != "gpt-4" {
+	if traces[0].Model != "gpt-6.2-sol" {
 		t.Errorf("traces[0].Model: got %q", traces[0].Model)
 	}
 	if traces[1].NodeID != "judge" {

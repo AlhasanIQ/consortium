@@ -29,9 +29,9 @@ func TestResultNodeRunner_PopulatesAgentModel(t *testing.T) {
 
 	workflowCtx := map[string]interface{}{
 		"agent-a":        "Response from A",
-		"agent-a__model": "x-ai/grok-4.1-fast",
+		"agent-a__model": "x-ai/grok-4.7",
 		"agent-b":        "Response from B",
-		"agent-b__model": "minimax/minimax-m2.5",
+		"agent-b__model": "minimax/minimax-m3",
 	}
 
 	sc := &NodeContext{
@@ -54,10 +54,10 @@ func TestResultNodeRunner_PopulatesAgentModel(t *testing.T) {
 	if len(capture.inputs) != 2 {
 		t.Fatalf("Expected 2 aggregated inputs, got %d", len(capture.inputs))
 	}
-	if capture.modelForAgent("agent-a") != "x-ai/grok-4.1-fast" {
+	if capture.modelForAgent("agent-a") != "x-ai/grok-4.7" {
 		t.Fatalf("Expected model for agent-a to propagate, got %q", capture.modelForAgent("agent-a"))
 	}
-	if capture.modelForAgent("agent-b") != "minimax/minimax-m2.5" {
+	if capture.modelForAgent("agent-b") != "minimax/minimax-m3" {
 		t.Fatalf("Expected model for agent-b to propagate, got %q", capture.modelForAgent("agent-b"))
 	}
 }

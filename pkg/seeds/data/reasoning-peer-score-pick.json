@@ -76,8 +76,8 @@
       "data": {
         "config": {
           "maxTokens": -1,
-          "model": "xiaomi/mimo-v2.5-pro",
-          "name": "MiMo V2.5 Pro",
+          "model": "xiaomi/mimo-v2.6-pro",
+          "name": "MiMo V2.6 Pro",
           "openRouterReasoning": {
             "effort": "high"
           },
@@ -93,7 +93,7 @@
             "max_backoff_ms": 30000
           }
         },
-        "label": "MiMo V2.5 Pro",
+        "label": "MiMo V2.6 Pro",
         "type": "agent"
       },
       "id": "agent-mimo-pro",

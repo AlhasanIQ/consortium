@@ -9,8 +9,8 @@ func TestParseOpenRouterModels_ParsesCapabilitiesAndSkipsNonNamespacedIDs(t *tes
 	body := []byte(`{
 		"data": [
 			{
-				"id": "openai/gpt-5.2",
-				"name": "GPT-5.2",
+				"id": "openai/gpt-6.2-sol",
+				"name": "GPT-6.2 Sol",
 				"context_length": 400000,
 				"architecture": {
 					"input_modalities": ["text", "image", "file"],
@@ -26,7 +26,7 @@ func TestParseOpenRouterModels_ParsesCapabilitiesAndSkipsNonNamespacedIDs(t *tes
 				}
 			},
 			{
-				"id": "gpt-5.2",
+				"id": "gpt-6.2-sol",
 				"name": "Unnamespaced ID",
 				"context_length": 1234,
 				"pricing": {
@@ -49,7 +49,7 @@ func TestParseOpenRouterModels_ParsesCapabilitiesAndSkipsNonNamespacedIDs(t *tes
 	}
 
 	got := models[0]
-	if got.ID != "openai/gpt-5.2" {
+	if got.ID != "openai/gpt-6.2-sol" {
 		t.Fatalf("unexpected model ID: %q", got.ID)
 	}
 	if got.Provider != "openrouter" {
@@ -82,8 +82,8 @@ func TestParseOpenRouterModels_DefaultMaxTokensFallback(t *testing.T) {
 	body := []byte(`{
 		"data": [
 			{
-				"id": "anthropic/claude-sonnet-4.5",
-				"name": "Claude Sonnet 4.5",
+				"id": "anthropic/claude-sonnet-5.5",
+				"name": "Claude Sonnet 5.5",
 				"context_length": 1000000,
 				"architecture": {
 					"input_modalities": ["text"],

@@ -8,8 +8,8 @@ import (
 func TestProviderJSONContracts(t *testing.T) {
 	cost := 0.005
 	modelJSON, err := json.Marshal(Model{
-		ID:         "gpt-4",
-		Name:       "GPT-4",
+		ID:         "gpt-6.2-sol",
+		Name:       "GPT-6.2 Sol",
 		Provider:   "openai",
 		ContextLen: 128000,
 		InputCost:  0.00003,
@@ -25,7 +25,7 @@ func TestProviderJSONContracts(t *testing.T) {
 		t.Fatalf("decode model JSON: %v", err)
 	}
 	for key, want := range map[string]any{
-		"id":                    "gpt-4",
+		"id":                    "gpt-6.2-sol",
 		"provider":              "openai",
 		"context_length":        float64(128000),
 		"input_cost_per_token":  float64(0.00003),

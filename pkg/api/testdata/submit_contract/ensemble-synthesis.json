@@ -8,7 +8,7 @@
     {
       "id": "agent-a",
       "type": "prompt",
-      "model": "xiaomi/mimo-v2-flash",
+      "model": "xiaomi/mimo-v2.6-flash",
       "prompt": "What is 2 + 2? Reply with just the number.",
       "system_prompt": "You are an expert. Solve: What is 2 + 2? Reply with just the number.",
       "temperature": 0.2,
@@ -24,7 +24,7 @@
     {
       "id": "agent-b",
       "type": "prompt",
-      "model": "moonshotai/kimi-k2.7-code",
+      "model": "moonshotai/kimi-k3.1-pro",
       "prompt": "What is 2 + 2? Reply with just the number.",
       "system_prompt": "You are an expert. Solve: What is 2 + 2? Reply with just the number.",
       "temperature": 0.2,
@@ -44,7 +44,7 @@
       "output_format": "text",
       "aggregation_method": "synthesis",
       "aggregation_config": {
-        "model": "minimax/minimax-m2.5",
+        "model": "minimax/minimax-m3",
         "system_prompt": "You synthesize the strongest answer from all responses.",
         "prompt": "Question: {{prompt}}\n\nResponses:\n{{responses}}\n\nProduce one best answer.",
         "temperature": 0,

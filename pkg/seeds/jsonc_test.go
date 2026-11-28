@@ -98,7 +98,7 @@ func TestStripJSONComments(t *testing.T) {
 		{
 			name: "realistic seed snippet",
 			input: `{
-				"model": "deepseek/deepseek-v4-flash",
+				"model": "deepseek/deepseek-v4.1-flash",
 				"openRouterProvider": {
 					// Provider preferences are preserved when present.
 					"order": ["deepseek", "openrouter"],
@@ -113,7 +113,7 @@ func TestStripJSONComments(t *testing.T) {
 				if err := json.Unmarshal([]byte(result), &m); err != nil {
 					t.Fatalf("invalid JSON: %v\nresult: %s", err, result)
 				}
-				if m["model"] != "deepseek/deepseek-v4-flash" {
+				if m["model"] != "deepseek/deepseek-v4.1-flash" {
 					t.Errorf("model: %v", m["model"])
 				}
 				if m["timeoutSeconds"] != float64(360) {

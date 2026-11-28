@@ -180,7 +180,7 @@ func TestLogLLMRequest(t *testing.T) {
 		err := store.LogLLMRequest(
 			"job-1",
 			"node-1",
-			"gpt-4",
+			"gpt-6.2-sol",
 			"test prompt",
 			"test response",
 			100,
@@ -205,8 +205,8 @@ func TestLogLLMRequest(t *testing.T) {
 			t.Errorf("expected 1 node, got %d", len(nodes))
 		}
 
-		if nodes[0].Model != "gpt-4" {
-			t.Errorf("expected gpt-4, got %s", nodes[0].Model)
+		if nodes[0].Model != "gpt-6.2-sol" {
+			t.Errorf("expected gpt-6.2-sol, got %s", nodes[0].Model)
 		}
 	})
 
@@ -224,7 +224,7 @@ func TestLogLLMRequest(t *testing.T) {
 		err := store.LogLLMRequest(
 			"job-2",
 			"node-1",
-			"gpt-4",
+			"gpt-6.2-sol",
 			"test prompt",
 			"",
 			0,
@@ -274,7 +274,7 @@ func TestWorkflowNodeLogging(t *testing.T) {
 			NodeOrder:   1,
 			Status:      "completed",
 			Prompt:      "test prompt",
-			Model:       "gpt-4",
+			Model:       "gpt-6.2-sol",
 			Output:      "test output",
 			TokensInput: 100,
 		}

@@ -48,7 +48,7 @@ curl http://localhost:8080/v1/chat/completions \
   -H "Authorization: Bearer $CONSORTIUM_OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-4o-mini",
+    "model": "gpt-6-luna",
     "messages": [
       {"role": "user", "content": "Write a one-sentence status update."}
     ]
@@ -68,7 +68,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     messages=[{"role": "user", "content": "Summarize this in one sentence."}],
 )
 
@@ -86,7 +86,7 @@ const client = new OpenAI({
 });
 
 const response = await client.responses.create({
-  model: "gpt-4o-mini",
+  model: "gpt-6-luna",
   input: "Give me a concise release note.",
 });
 
@@ -140,7 +140,7 @@ scoped to the API key that created them.
 
 ```json
 {
-  "model": "gpt-4o-mini",
+  "model": "gpt-6-luna",
   "store": true,
   "messages": [
     {"role": "system", "content": "Be concise."},
@@ -176,7 +176,7 @@ Supported request basics:
 
 ```json
 {
-  "model": "gpt-4o-mini",
+  "model": "gpt-6-luna",
   "input": "Draft a short user-facing incident update.",
   "text": {
     "format": {
@@ -213,7 +213,7 @@ stream cursors exist.
 curl http://localhost:8080/v1/responses \
   -H "Authorization: Bearer $CONSORTIUM_OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"gpt-4o-mini","input":"Run the long analysis.","background":true}'
+  -d '{"model":"gpt-6-luna","input":"Run the long analysis.","background":true}'
 ```
 
 ## Streaming
@@ -266,7 +266,7 @@ curl http://localhost:8080/v1/responses \
   -H "Authorization: Bearer $CONSORTIUM_OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: job-123" \
-  -d '{"model":"gpt-4o-mini","input":"Generate the report."}'
+  -d '{"model":"gpt-6-luna","input":"Generate the report."}'
 ```
 
 Behavior:
@@ -375,9 +375,9 @@ Operators manage keys, usage, metrics, and model routes with the admin UI or
 ./bin/conctl api metrics --stale-minutes 15
 ./bin/conctl api routes
 ./bin/conctl api route-upsert \
-  --api-model gpt-4o-mini \
+  --api-model gpt-6-luna \
   --mode direct_model \
-  --provider-model openai/gpt-4o-mini \
+  --provider-model openai/gpt-6-luna \
   --default \
   --yes
 ```

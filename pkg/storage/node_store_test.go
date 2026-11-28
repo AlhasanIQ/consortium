@@ -41,9 +41,9 @@ func TestNodeStore_AddWorkflowNode_Basic(t *testing.T) {
 		NodeID:        "prompt-1",
 		NodeType:      "prompt",
 		Status:        "completed",
-		NodeLabel:     "GPT-4",
+		NodeLabel:     "GPT-6.2 Sol",
 		Prompt:        "hello",
-		Model:         "gpt-4",
+		Model:         "gpt-6.2-sol",
 		Output:        "world",
 		TokensInput:   100,
 		TokensOutput:  50,
@@ -351,7 +351,7 @@ func TestNodeStore_LogLLMRequestFull_Basic(t *testing.T) {
 	req := &LLMRequestLog{
 		JobID:     "job-llm",
 		NodeID:    "llm-node-1",
-		Model:     "gpt-4",
+		Model:     "gpt-6.2-sol",
 		Prompt:    "What is 2+2?",
 		Response:  "4",
 		TokensIn:  10,
@@ -372,8 +372,8 @@ func TestNodeStore_LogLLMRequestFull_Basic(t *testing.T) {
 	if len(nodes) != 1 {
 		t.Fatalf("expected 1 node, got %d", len(nodes))
 	}
-	if nodes[0].Model != "gpt-4" {
-		t.Errorf("Model = %q, want gpt-4", nodes[0].Model)
+	if nodes[0].Model != "gpt-6.2-sol" {
+		t.Errorf("Model = %q, want gpt-6.2-sol", nodes[0].Model)
 	}
 	if nodes[0].Output != "4" {
 		t.Errorf("Output = %q, want 4", nodes[0].Output)
@@ -463,7 +463,7 @@ func TestNodeStore_LogLLMRequest_Wrapper(t *testing.T) {
 	store := newTestStore(t)
 	createDurableTestJob(t, store, "job-llm-wrap", "running")
 
-	err := store.LogLLMRequest("job-llm-wrap", "n1", "gpt-4", "hi", "hello", 10, 5, 0.001, 100.0, "completed", "")
+	err := store.LogLLMRequest("job-llm-wrap", "n1", "gpt-6.2-sol", "hi", "hello", 10, 5, 0.001, 100.0, "completed", "")
 	if err != nil {
 		t.Fatalf("LogLLMRequest failed: %v", err)
 	}
@@ -475,8 +475,8 @@ func TestNodeStore_LogLLMRequest_Wrapper(t *testing.T) {
 	if len(nodes) != 1 {
 		t.Fatalf("expected 1 node, got %d", len(nodes))
 	}
-	if nodes[0].Model != "gpt-4" {
-		t.Errorf("Model = %q, want gpt-4", nodes[0].Model)
+	if nodes[0].Model != "gpt-6.2-sol" {
+		t.Errorf("Model = %q, want gpt-6.2-sol", nodes[0].Model)
 	}
 }
 

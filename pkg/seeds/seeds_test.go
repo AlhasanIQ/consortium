@@ -107,10 +107,10 @@ var task8BenchmarkWrappers = map[string]string{
 }
 
 var task8BaselineBenchmarks = []string{
-	"benchmark-baseline-deepseek-v4-flash-cheap",
+	"benchmark-baseline-deepseek-flash-cheap",
 	"benchmark-baseline-mimo-cheap",
 	"benchmark-baseline-minimax-cheap",
-	"benchmark-math-baseline-deepseek-v4-flash-cheap",
+	"benchmark-math-baseline-deepseek-flash-cheap",
 	"benchmark-math-baseline-mimo-cheap",
 	"benchmark-math-baseline-minimax-cheap",
 }

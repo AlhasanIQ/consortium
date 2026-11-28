@@ -226,7 +226,7 @@ func TestApplyOpenRouterMappings_UsesFuzzyFallback(t *testing.T) {
 
 	orModels := []providers.Model{
 		{ID: "anthropic/claude-opus-4.5", Name: "Claude Opus 4.5"},
-		{ID: "openai/gpt-4o-mini", Name: "GPT-4o Mini"},
+		{ID: "openai/gpt-6-luna", Name: "GPT-6 Luna"},
 	}
 
 	mapped := applyOpenRouterMappings(repo, orModels)

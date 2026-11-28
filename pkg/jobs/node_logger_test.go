@@ -68,7 +68,7 @@ func TestLogLLMRequestFull(t *testing.T) {
 			log: &storage.LLMRequestLog{
 				JobID:         "job-001",
 				NodeID:        "node-a",
-				Model:         "gpt-4o",
+				Model:         "gpt-6.1-terra",
 				Prompt:        "Hello world",
 				Response:      "Hi there",
 				TokensIn:      10,
@@ -88,7 +88,7 @@ func TestLogLLMRequestFull(t *testing.T) {
 			name: "minimal log entry with auto-generated node ID",
 			log: &storage.LLMRequestLog{
 				JobID:  "job-002",
-				Model:  "claude-3-opus",
+				Model:  "claude-opus-5.5",
 				Status: "completed",
 			},
 			wantErr: false,
@@ -98,7 +98,7 @@ func TestLogLLMRequestFull(t *testing.T) {
 			log: &storage.LLMRequestLog{
 				JobID:  "job-003",
 				NodeID: "node-fail",
-				Model:  "gpt-4",
+				Model:  "gpt-6.2-sol",
 				Status: "failed",
 				ErrMsg: "rate limit exceeded",
 			},
@@ -110,7 +110,7 @@ func TestLogLLMRequestFull(t *testing.T) {
 				JobID:        "job-004",
 				NodeID:       "child-node",
 				ParentNodeID: "parent-node",
-				Model:        "gemini-pro",
+				Model:        "gemini-4-argon",
 				Status:       "completed",
 			},
 			wantErr: false,
@@ -139,7 +139,7 @@ func TestLogLLMRequestFull_DelegatesToStorage(t *testing.T) {
 	log := &storage.LLMRequestLog{
 		JobID:         jobID,
 		NodeID:        "node-xyz",
-		Model:         "gpt-4o",
+		Model:         "gpt-6.1-terra",
 		Prompt:        "test prompt",
 		Response:      "test response",
 		TokensIn:      20,
@@ -168,8 +168,8 @@ func TestLogLLMRequestFull_DelegatesToStorage(t *testing.T) {
 	for _, n := range nodes {
 		if n.NodeID == "node-xyz" {
 			found = true
-			if n.Model != "gpt-4o" {
-				t.Errorf("node.Model = %q, want %q", n.Model, "gpt-4o")
+			if n.Model != "gpt-6.1-terra" {
+				t.Errorf("node.Model = %q, want %q", n.Model, "gpt-6.1-terra")
 			}
 		}
 	}

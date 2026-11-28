@@ -10,7 +10,7 @@ const parentNodes = (): Node<NodeData>[] => [
     id: 'agent-deepseek-flash',
     type: 'agent',
     position: { x: 100, y: 80 },
-    data: { type: 'agent', label: 'DeepSeek', config: { model: 'deepseek/deepseek-v4-flash' } },
+    data: { type: 'agent', label: 'DeepSeek', config: { model: 'deepseek/deepseek-v4.1-flash' } },
   },
   {
     id: 'agent-minimax',
@@ -22,7 +22,7 @@ const parentNodes = (): Node<NodeData>[] => [
     id: 'agent-mimo',
     type: 'agent',
     position: { x: 100, y: 400 },
-    data: { type: 'agent', label: 'MiMo', config: { model: 'xiaomi/mimo-v2.5' } },
+    data: { type: 'agent', label: 'MiMo', config: { model: 'xiaomi/mimo-v2.6-flash' } },
   },
   {
     id: 'agg',

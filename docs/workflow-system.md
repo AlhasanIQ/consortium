@@ -17,7 +17,7 @@ LLM orchestration system:
 2. **Centralized LLM Accounting** - ALL requests via `providers.Client`
 3. **UUID IDs** - UUID v4 everywhere
 4. **Explicit per-node retry** - External-call nodes carry first-class retry policy with exponential backoff; retries are node execution behavior, not a workflow layer
-5. **Default model** - When an LLM-capable node omits `model`, Consortium defaults to `deepseek/deepseek-v4-flash`
+5. **Default model** - When an LLM-capable node omits `model`, Consortium defaults to `deepseek/deepseek-v4.1-flash`
 
 ## Architecture
 
@@ -462,7 +462,7 @@ Single LLM evaluates all responses and picks a winner. The compiled L0 workflow 
 
 ```go
 config: {
-    "judge_model": "deepseek/deepseek-v4-flash",
+    "judge_model": "deepseek/deepseek-v4.1-flash",
     "prompt": "Pick the best response...",
     "extraction_strategy": "regex",
     "extraction_pattern": "(?im)(?:^|\\n)\\s*(?:final answer|answer)\\s*(?:is)?\\s*[:\\-\\s]\\s*(?:\\(?([A-Z])\\)?\\s+(?:is|was|are|because|since|as|therefore|so)\\b|\\(?([^\\n)]{1,80}?)\\)?\\s*(?:[.;]\\s*$|$|\\n|[.;]\\s+(?:because|since|as|this|the|it)\\b|,?\\s+(?:because|since|as|therefore|so)\\b))"
@@ -475,7 +475,7 @@ Single LLM scores each response against a rubric. The compiled L0 workflow also 
 
 ```go
 config: {
-    "scoring_model": "deepseek/deepseek-v4-flash",
+    "scoring_model": "deepseek/deepseek-v4.1-flash",
     "prompt": "Question: {{question}}\n\nResponse:\n{{response}}\n\n{{rubric}}\nScore this response.",
     "rubric": "Accuracy, completeness, clarity...",
     "rubric_mode": "dynamic",  // Optional; prompt must include {{rubric}} when dynamic
@@ -492,7 +492,7 @@ Single LLM synthesizes all responses into one combined answer.
 
 ```go
 config: {
-    "model": "openai/gpt-4o",
+    "model": "openai/gpt-6.2-sol",
     "prompt": "Combine these responses..."
 }
 ```
@@ -503,7 +503,7 @@ Each agent (as reviewer) scores every other agent's response using that agent's 
 
 ```go
 config: {
-    "rubric_model": "z-ai/glm-5",         // Model for dynamic rubric generation (required for rubric_mode=dynamic)
+    "rubric_model": "z-ai/glm-5.3",       // Model for dynamic rubric generation (required for rubric_mode=dynamic)
     "eval_prompt": "{{rubric}}\nScore 1-10...", // Must include {{rubric}} when rubric_mode=dynamic
     "normalization": "none",               // Raw scores (default)
     "max_parallel": 6,                     // Concurrent evaluations
@@ -536,7 +536,7 @@ config: {
     "extraction_strategy": "regex",           // "regex" (default), "first_letter", "json_field"
     "extraction_pattern": "(?im)(?:^|\\n)\\s*(?:final answer|answer)\\s*(?:is)?\\s*[:\\-\\s]\\s*(?:\\(?([A-Z])\\)?\\s+(?:is|was|are|because|since|as|therefore|so)\\b|\\(?([^\\n)]{1,80}?)\\)?\\s*(?:[.;]\\s*$|$|\\n|[.;]\\s+(?:because|since|as|this|the|it)\\b|,?\\s+(?:because|since|as|therefore|so)\\b))",  // Custom regex (for "regex" strategy)
     "tie_breaker_method": "synthesis",        // "synthesis" (LLM fallback), "first", "error"
-    "tie_breaker_model": "deepseek/deepseek-v4-flash", // Required when tie_breaker_method="synthesis"
+    "tie_breaker_model": "deepseek/deepseek-v4.1-flash", // Required when tie_breaker_method="synthesis"
     "tie_breaker_temperature": 0.0,                  // Required when tie_breaker_method="synthesis"
 }
 ```
@@ -554,7 +554,7 @@ Groups agent responses into "camps" by extracted answer, then uses a single judg
 
 ```go
 config: {
-    "judge_model": "deepseek/deepseek-v4-flash", // Model for judge call
+    "judge_model": "deepseek/deepseek-v4.1-flash", // Model for judge call
     "extraction_strategy": "regex",           // Same extraction config as majority_vote
     "extraction_pattern": "(?im)(?:^|\\n)\\s*(?:final answer|answer)\\s*(?:is)?\\s*[:\\-\\s]\\s*(?:\\(?([A-Z])\\)?\\s+(?:is|was|are|because|since|as|therefore|so)\\b|\\(?([^\\n)]{1,80}?)\\)?\\s*(?:[.;]\\s*$|$|\\n|[.;]\\s+(?:because|since|as|this|the|it)\\b|,?\\s+(?:because|since|as|therefore|so)\\b))",
 }
@@ -1545,8 +1545,8 @@ See full examples in [pkg/workflow/types.go](pkg/workflow/types.go).
 wf := &workflow.Workflow{
     ID: uuid.New().String(),
     Nodes: []*workflow.Node{
-        {ID: uuid.New().String(), Type: "prompt", Model: "deepseek/deepseek-v4-flash", Prompt: "Research {{topic}}"},
-        {ID: uuid.New().String(), Type: "prompt", Model: "deepseek/deepseek-v4-flash", Prompt: "Summarize {{node_0}}"},
+        {ID: uuid.New().String(), Type: "prompt", Model: "deepseek/deepseek-v4.1-flash", Prompt: "Research {{topic}}"},
+        {ID: uuid.New().String(), Type: "prompt", Model: "deepseek/deepseek-v4.1-flash", Prompt: "Summarize {{node_0}}"},
     },
     Context: {"topic": "AI"},
 }

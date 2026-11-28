@@ -23,7 +23,7 @@ MCQA L3 wrappers use `input → child_workflow(L1) → contract_extract → resu
 
 Aggregators that present responses to an LLM anonymize agent identities before the model sees them. Judge, scoring, synthesis, and peer-review relabel responses with letters (A, B, C...); `debate_decide` instead groups answers into neutrally-named camps (CampAlpha, CampBeta...) kept distinct from MCQA option letters. The real agent IDs are remapped after the LLM responds.
 
-**Why:** LLMs have documented biases toward familiar model names. A judge may favor a response labeled "GPT-4" over an identical response labeled "Unknown Model". Anonymization eliminates this confound. Evaluation quality should depend on content, not brand.
+**Why:** LLMs have documented biases toward familiar model names. A judge may favor a response labeled "GPT-6.2 Sol" over an identical response labeled "Unknown Model". Anonymization eliminates this confound. Evaluation quality should depend on content, not brand.
 
 ### 2. Model Diversity Over Sampling Randomness
 
@@ -53,7 +53,7 @@ Both tiers select 3 agent models from different architectures and an evaluator m
 
 | Role | Example | Selection criteria |
 |------|---------|-------------------|
-| Agent 1 | `xiaomi/mimo-v2.5-pro` | Three distinct model architectures |
+| Agent 1 | `xiaomi/mimo-v2.6-pro` | Three distinct model architectures |
 | Agent 2 | `deepseek/deepseek-v4-pro` | for maximum error independence |
 | Agent 3 | `minimax/minimax-m3` | |
 | Evaluator | `deepseek/deepseek-v4-pro` | Stronger model; independence is preferred but tuned empirically |
@@ -62,8 +62,8 @@ Both tiers select 3 agent models from different architectures and an evaluator m
 
 | Role | Example | Selection criteria |
 |------|---------|-------------------|
-| Agent 1 | `xiaomi/mimo-v2.5` | Three distinct architectures from |
-| Agent 2 | `deepseek/deepseek-v4-flash` | the cheapest available models |
+| Agent 1 | `xiaomi/mimo-v2.6-flash` | Three distinct architectures from |
+| Agent 2 | `deepseek/deepseek-v4.1-flash` | the cheapest available models |
 | Agent 3 | `minimax/minimax-m3` | |
 | Evaluator | `deepseek/deepseek-v4-pro` | Stronger evaluator for judge, scoring, synthesis, and tie-breaks |
 

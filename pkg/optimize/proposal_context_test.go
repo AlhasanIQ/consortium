@@ -295,7 +295,7 @@ func TestBuildWorkflowDescription_NodesListed(t *testing.T) {
 	wf := []byte(`{
 		"id": "wf1",
 		"nodes": [
-			{"id": "agent-a", "data": {"type": "llm_call", "label": "Reasoner", "config": {"model": "gpt-4"}}},
+			{"id": "agent-a", "data": {"type": "llm_call", "label": "Reasoner", "config": {"model": "gpt-6.2-sol"}}},
 			{"id": "agent-b", "data": {"type": "llm_call", "label": "Scorer", "config": {}}}
 		]
 	}`)
@@ -306,7 +306,7 @@ func TestBuildWorkflowDescription_NodesListed(t *testing.T) {
 	if !strings.Contains(got, "agent-b") {
 		t.Errorf("missing node agent-b, got: %q", got)
 	}
-	if !strings.Contains(got, "gpt-4") {
+	if !strings.Contains(got, "gpt-6.2-sol") {
 		t.Errorf("missing model field, got: %q", got)
 	}
 }

@@ -1,2 +1,5 @@
 [install]
 minimumReleaseAge = 259200
+# Bun's own type package is released together with the Bun version pinned in
+# .bun-version, so it is exempt from the quarantine window.
+minimumReleaseAgeExcludes = ["bun-types"]

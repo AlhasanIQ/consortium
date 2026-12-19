@@ -81,7 +81,7 @@ See [docs/reasoning-architecture.md](docs/reasoning-architecture.md) for call co
 ## Requirements
 
 - Go 1.25+
-- Bun 1.3.7 for frontend builds (`.bun-version`)
+- Bun 1.5.0 for frontend builds (`.bun-version`)
 - Make
 - POSIX shell tools for local dev scripts (`sh`, `bash`, `lsof`, `curl`, `tail`, `kill`)
 - OpenRouter API key for real LLM calls
@@ -98,7 +98,7 @@ brew install go bun make
 sudo apt-get update
 sudo apt-get install -y git curl unzip make bash lsof ca-certificates
 # Install Go 1.25+ from https://go.dev/doc/install
-curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.7"
+curl -fsSL https://bun.sh/install | bash -s "bun-v1.5.0"
 export PATH="$HOME/.bun/bin:$PATH"
 ```
 

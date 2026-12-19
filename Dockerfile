@@ -1,9 +1,10 @@
 # syntax=docker/dockerfile:1.7
 
 ARG GO_VERSION=1.25
-ARG BUN_VERSION=1.3.14
+ARG BUN_VERSION=1.5.0
+ARG BUN_IMAGE_DIGEST=sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
 
-FROM oven/bun:${BUN_VERSION} AS bun
+FROM oven/bun:${BUN_VERSION}@${BUN_IMAGE_DIGEST} AS bun
 
 FROM golang:${GO_VERSION}-bookworm AS build
 RUN apt-get update \
